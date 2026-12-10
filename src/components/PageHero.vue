@@ -1,6 +1,6 @@
 <script setup>
 // Reusable inner-page banner: responsive WebP cover, brand gradient overlay, Ken Burns +
-// parallax background, fade-up text, breadcrumb and a wave divider into the content.
+// parallax background, fade-up text and breadcrumb, with softly rounded bottom corners.
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useHeroHeader } from '../composables/heroHeader'
 
@@ -61,9 +61,5 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); cancelAn
       <p v-if="lead" class="lead enter" style="--d:3">{{ lead }}</p>
       <div v-if="$slots.default" class="enter" style="--d:4"><slot /></div>
     </div>
-    <svg class="ph-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 58C180 84 360 92 540 74S900 22 1080 26s300 34 360 44v20H0Z" opacity=".45" />
-      <path d="M0 70c200 18 420 24 620 6S980 38 1160 50c110 7 220 8 280 4v36H0Z" />
-    </svg>
   </section>
 </template>

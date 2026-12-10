@@ -35,7 +35,16 @@ function setDrawer(v) {
 }
 const onScroll = () => (scrolled.value = window.scrollY > 10)
 const onKey = (e) => e.key === 'Escape' && setDrawer(false)
-watch(() => route.fullPath, () => setDrawer(false))
+// Desktop dropdowns open on hover/focus. After a link is chosen they stay shut, even while the
+// pointer still rests where the menu was, until the pointer enters a top-level link again
+// (or the keyboard is used), so they never hang open over the new page.
+const ddOff = ref(false)
+function closeDropdowns() {
+  ddOff.value = true
+  const el = document.activeElement
+  if (el && el.closest && el.closest('.nav')) el.blur()
+}
+watch(() => route.fullPath, () => { setDrawer(false); closeDropdowns() })
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
@@ -67,10 +76,10 @@ onBeforeUnmount(() => {
     <div class="container header-inner">
       <RouterLink to="/" :aria-label="$t('brand.homeAria')"><BrandLogo /></RouterLink>
 
-      <nav class="nav" :aria-label="$t('nav.mainNav')">
-        <div class="nav-item"><RouterLink to="/" class="nav-link" :class="{ active: active === 'home' }">{{ $t('nav.home') }}</RouterLink></div>
+      <nav class="nav" :class="{ 'dd-off': ddOff }" :aria-label="$t('nav.mainNav')" @click="(e) => e.target.closest('a') && closeDropdowns()" @keydown="ddOff = false">
+        <div class="nav-item"><RouterLink to="/" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'home' }">{{ $t('nav.home') }}</RouterLink></div>
         <div class="nav-item">
-          <RouterLink to="/products" class="nav-link" :class="{ active: active === 'products' }">{{ $t('nav.materials') }} <i class="bi bi-chevron-down"></i></RouterLink>
+          <RouterLink to="/products" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'products' }">{{ $t('nav.materials') }} <i class="bi bi-chevron-down"></i></RouterLink>
           <div class="dropdown">
             <div class="dd-panel mega">
               <div>
@@ -93,7 +102,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="nav-item">
-          <RouterLink to="/services" class="nav-link" :class="{ active: active === 'services' }">{{ $t('nav.services') }} <i class="bi bi-chevron-down"></i></RouterLink>
+          <RouterLink to="/services" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'services' }">{{ $t('nav.services') }} <i class="bi bi-chevron-down"></i></RouterLink>
           <div class="dropdown">
             <div class="dd-panel">
               <RouterLink v-for="s in c.services" :key="s.slug" :to="'/services/' + s.slug" class="dd-link">
@@ -102,9 +111,9 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-        <div class="nav-item"><RouterLink to="/fleet" class="nav-link" :class="{ active: active === 'fleet' }">{{ $t('nav.fleet') }}</RouterLink></div>
+        <div class="nav-item"><RouterLink to="/fleet" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'fleet' }">{{ $t('nav.fleet') }}</RouterLink></div>
         <div class="nav-item">
-          <RouterLink to="/about" class="nav-link" :class="{ active: active === 'about' }">{{ $t('nav.company') }} <i class="bi bi-chevron-down"></i></RouterLink>
+          <RouterLink to="/about" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'about' }">{{ $t('nav.company') }} <i class="bi bi-chevron-down"></i></RouterLink>
           <div class="dropdown">
             <div class="dd-panel">
               <RouterLink to="/about" class="dd-link"><span class="dd-ic"><i class="bi bi-building"></i></span><span><b>{{ $t('nav.aboutUs') }}</b><small>{{ $t('nav.aboutSub') }}</small></span></RouterLink>
@@ -113,7 +122,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-        <div class="nav-item"><RouterLink to="/contact" class="nav-link" :class="{ active: active === 'contact' }">{{ $t('nav.contact') }}</RouterLink></div>
+        <div class="nav-item"><RouterLink to="/contact" class="nav-link" @mouseenter="ddOff = false" :class="{ active: active === 'contact' }">{{ $t('nav.contact') }}</RouterLink></div>
       </nav>
 
       <div class="header-actions">

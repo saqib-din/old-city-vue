@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useContent, useWa } from '../data/content'
 import SectionHead from '../components/SectionHead.vue'
@@ -9,6 +9,7 @@ import FaqList from '../components/FaqList.vue'
 import CtaBand from '../components/CtaBand.vue'
 import QuoteTool from '../components/QuoteTool.vue'
 import { useHeroHeader } from '../composables/heroHeader'
+import { reviews as realReviews } from '../data/reviews'
 
 const { tm, rt, locale } = useI18n()
 const c = useContent()
@@ -24,9 +25,14 @@ const saveData = !!(navigator.connection && navigator.connection.saveData)
 const playing = ref(false)
 const ready = ref(false)
 // The poster image is the LCP element; the heavy video only starts after the page has loaded.
+// The source footage is fast, so it plays at a calmer rate.
+const RATE = 0.6
+const slow = (v) => { v.defaultPlaybackRate = RATE; v.playbackRate = RATE }
 function attach() {
   const v = video.value
   if (!v || v.src) return
+  slow(v)
+  v.addEventListener('loadedmetadata', () => slow(v), { once: true })
   v.src = '/media/hero.webm'
   v.addEventListener('playing', () => { ready.value = true; playing.value = true }, { once: true })
   v.play().catch(() => {})
@@ -48,6 +54,58 @@ const tab = ref('sand')
 const shown = computed(() => c.value.materials.filter((m) => m.cat === tab.value))
 const points = computed(() => list('home.why.points'))
 const steps = computed(() => list('home.steps.items'))
+
+// teams
+const TEAM_META = [
+  { icon: 'bi-droplet-half', img: '/img/team/plant.webp' },
+  { icon: 'bi-truck', img: '/img/team/fleet.webp' },
+  { icon: 'bi-cone-striped', img: '/img/team/earthworks.webp' },
+  { icon: 'bi-headset', img: '/img/team/sales.webp' }
+]
+const team = computed(() => tm('home.team.items').map((o, i) => ({
+  t: rt(o.t), tag: rt(o.tag), d: rt(o.d), tags: o.tags.map((x) => rt(x)), ...TEAM_META[i % TEAM_META.length]
+})))
+
+// reviews: real ones from data/reviews.js; clearly marked samples only on the dev server
+const sampleReviews = computed(() => (import.meta.env.DEV ? tm('home.reviews.samples').map((o) => ({
+  name: rt(o.name), role: rt(o.role), project: rt(o.project), rating: 5, text: o.text.map((x) => rt(x)), sample: true
+})) : []))
+const rv = computed(() => {
+  if (realReviews.length) {
+    return realReviews.map((r) => ({ ...r, rating: r.rating || 5, text: (r.text[locale.value] || r.text.en || []) }))
+  }
+  return sampleReviews.value
+})
+const rvAvg = computed(() => rv.value.length ? (rv.value.reduce((a, r) => a + r.rating, 0) / rv.value.length).toFixed(1) : '0')
+const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
+const track = ref(null)
+const rvPage = ref(0)
+const rvPages = ref(1)
+function rvMeasure() {
+  const el = track.value
+  if (!el) return
+  const pages = Math.max(1, Math.round(el.scrollWidth / el.clientWidth))
+  rvPages.value = pages
+  const max = el.scrollWidth - el.clientWidth
+  rvPage.value = max <= 0 ? 0 : Math.round((Math.abs(el.scrollLeft) / max) * (pages - 1))
+}
+function rvGo(i) {
+  const el = track.value
+  if (!el) return
+  const dir = getComputedStyle(el).direction === 'rtl' ? -1 : 1
+  const max = el.scrollWidth - el.clientWidth
+  const n = Math.min(Math.max(i, 0), rvPages.value - 1)
+  el.scrollTo({ left: dir * (rvPages.value > 1 ? (max * n) / (rvPages.value - 1) : 0) })
+}
+function rvTextScroll(e) {
+  const el = e.target
+  el.classList.toggle('end', el.scrollTop + el.clientHeight >= el.scrollHeight - 4)
+}
+onMounted(() => {
+  rvMeasure()
+  window.addEventListener('resize', rvMeasure, { passive: true })
+})
+onBeforeUnmount(() => window.removeEventListener('resize', rvMeasure))
 
 const bans = computed(() => c.value.truckBans.map((b) => {
   const [s, e] = b.split('–').map((x) => x.trim().split(':').map(Number))
@@ -83,7 +141,6 @@ const bans = computed(() => c.value.truckBans.map((b) => {
         <span><i class="bi bi-check-circle-fill"></i> {{ $t('home.hero.p2') }}</span>
         <span><i class="bi bi-check-circle-fill"></i> {{ c.deliveryAreas.join(' · ') }}</span>
       </div>
-      <div class="scroll-cue enter" style="--d:6" aria-hidden="true"></div>
     </div>
 
     <div class="hero-stats">
@@ -92,6 +149,30 @@ const bans = computed(() => c.value.truckBans.map((b) => {
         <div class="hs"><b><span v-count="50"></span><em>+</em></b><small>{{ $t('home.stats.projects') }}</small></div>
         <div class="hs"><b><span v-count="30"></span><em>+</em></b><small>{{ $t('home.stats.marine') }}</small></div>
         <div class="hs"><b><span v-count="15"></span><em>+</em></b><small>{{ $t('home.stats.machines') }}</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK PRICE -->
+  <section class="quick-price">
+    <div class="container">
+      <div class="qp-card" v-reveal>
+        <div class="qp-intro">
+          <span class="qp-ic"><i class="bi bi-tag-fill"></i></span>
+          <div>
+            <h2>{{ $t('home.hero.panelTitle') }}</h2>
+            <p>{{ $t('home.hero.panelText') }}</p>
+          </div>
+        </div>
+        <div class="qp-loads">
+          <span v-for="t in c.trucks" :key="t.key"><b>{{ t.m3 }}</b><small>{{ $t('home.hero.loadUnit') }}</small></span>
+        </div>
+        <div class="qp-rows">
+          <a :href="'tel:' + c.site.phones[0].href"><i class="bi bi-telephone-fill"></i><span><small>{{ $t('home.hero.call') }}</small><b class="ltr">{{ c.site.phones[0].label }}</b></span></a>
+          <a :href="wa()" target="_blank" rel="noopener"><i class="bi bi-whatsapp wa"></i><span><small>{{ $t('home.hero.wa') }}</small><b class="ltr">{{ c.site.whatsappLabel }}</b></span></a>
+          <a :href="'mailto:' + c.site.email"><i class="bi bi-envelope-fill"></i><span><small>{{ $t('home.hero.mail') }}</small><b class="ltr">{{ c.site.email }}</b></span></a>
+        </div>
+        <RouterLink to="/quote" class="btn btn-primary qp-btn">{{ $t('home.hero.panelBtn') }} <i class="bi bi-arrow-right"></i></RouterLink>
       </div>
     </div>
   </section>
@@ -242,6 +323,86 @@ const bans = computed(() => c.value.truckBans.map((b) => {
           <span v-for="h in [0, 6, 12, 18, 24]" :key="h" class="hr" :class="{ first: h === 0, last: h === 24, mid: h === 6 || h === 18 }" :style="{ insetInlineStart: (h / 24) * 100 + '%' }">{{ String(h).padStart(2, '0') }}:00</span>
         </div>
         <div class="legend"><span><i></i> {{ $t('home.yards.window') }}</span><span><i class="r"></i> {{ $t('home.yards.restricted', { times: c.truckBans.join(sep) }) }}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAMS -->
+  <section class="section alt">
+    <div class="container">
+      <div class="sec-row">
+        <SectionHead :eyebrow="$t('home.team.eyebrow')" :title="$t('home.team.title')" :accent="$t('home.team.accent')" :sub="$t('home.team.sub')" />
+        <RouterLink to="/contact" class="btn btn-outline" v-reveal>{{ $t('home.team.footBtn') }} <i class="bi bi-arrow-right"></i></RouterLink>
+      </div>
+      <div class="tm-grid">
+        <article v-for="(m, i) in team" :key="i" class="tm-card" tabindex="0" v-reveal="i">
+          <img :src="m.img" :alt="m.t" width="720" height="900" loading="lazy" decoding="async" />
+          <span class="tm-num">0{{ i + 1 }}</span>
+          <div class="tm-body">
+            <span class="tm-ic"><i class="bi" :class="m.icon"></i></span>
+            <small>{{ m.tag }}</small>
+            <h3>{{ m.t }}</h3>
+            <div class="tm-more">
+              <div>
+                <p>{{ m.d }}</p>
+                <div class="tm-tags"><span v-for="g in m.tags" :key="g">{{ g }}</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="tm-note" v-reveal><i class="bi bi-people-fill"></i> {{ $t('home.team.footText') }}</p>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section">
+    <div class="container rv-layout">
+      <aside class="rv-side">
+        <SectionHead :eyebrow="$t('home.reviews.eyebrow')" :title="$t('home.reviews.title')" :accent="$t('home.reviews.accent')" :sub="$t('home.reviews.sub')" />
+        <div v-if="rv.length" class="rv-summary" v-reveal>
+          <b>{{ rvAvg }}</b>
+          <div>
+            <span class="stars"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > Math.round(+rvAvg) }"></i></span>
+            <small>{{ $t('home.reviews.avg') }} · {{ $t('home.reviews.count', { n: rv.length }) }}</small>
+          </div>
+        </div>
+        <div class="rv-actions">
+          <div v-if="rv.length && rvPages > 1" class="rv-nav">
+            <button type="button" :aria-label="$t('home.reviews.prev')" :disabled="rvPage === 0" @click="rvGo(rvPage - 1)"><i class="bi bi-arrow-left"></i></button>
+            <button type="button" :aria-label="$t('home.reviews.next')" :disabled="rvPage >= rvPages - 1" @click="rvGo(rvPage + 1)"><i class="bi bi-arrow-right"></i></button>
+          </div>
+          <a :href="wa()" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="bi bi-chat-quote"></i> {{ $t('home.reviews.inviteBtn') }}</a>
+        </div>
+      </aside>
+
+      <div class="rv-main">
+        <template v-if="rv.length">
+          <div ref="track" class="rv-track" @scroll.passive="rvMeasure">
+            <article v-for="(r, i) in rv" :key="i" class="rv-card">
+              <span v-if="r.sample" class="rv-sample">{{ $t('home.reviews.sample') }}</span>
+              <div class="rv-top">
+                <span class="stars" :aria-label="r.rating + '/5'"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > r.rating }"></i></span>
+                <span v-if="r.project" class="rv-tag">{{ r.project }}</span>
+              </div>
+              <i class="bi bi-quote rv-mark" aria-hidden="true"></i>
+              <div class="rv-text" tabindex="0" @scroll.passive="rvTextScroll"><p v-for="(p, j) in r.text" :key="j">{{ p }}</p></div>
+              <div class="rv-who">
+                <span class="rv-av">{{ initials(r.name) }}</span>
+                <div><b>{{ r.name }}</b><small>{{ r.role }}</small></div>
+              </div>
+            </article>
+          </div>
+          <div v-if="rvPages > 1" class="rv-dots">
+            <button v-for="n in rvPages" :key="n" type="button" :class="{ on: rvPage === n - 1 }" :aria-label="$t('home.reviews.goTo', { n })" @click="rvGo(n - 1)"></button>
+          </div>
+        </template>
+        <div v-else class="rv-invite" v-reveal>
+          <i class="bi bi-quote rv-mark" aria-hidden="true"></i>
+          <b>{{ $t('home.reviews.inviteTitle') }}</b>
+          <p>{{ $t('home.reviews.inviteText') }}</p>
+          <a :href="wa()" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="bi bi-whatsapp"></i> {{ $t('home.reviews.inviteBtn') }}</a>
+        </div>
       </div>
     </div>
   </section>

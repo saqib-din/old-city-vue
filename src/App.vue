@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import { applyMeta } from './router'
 import AppNavbar from './components/AppNavbar.vue'
 import AppFooter from './components/AppFooter.vue'
+import ContactStrip from './components/ContactStrip.vue'
 import FloatingActions from './components/FloatingActions.vue'
 import ToastHost from './components/ToastHost.vue'
 
@@ -23,6 +24,7 @@ watch(locale, () => { if (!route.meta.own) applyMeta(route) })
       </Transition>
     </RouterView>
   </main>
+  <ContactStrip v-if="!route.meta.admin" />
   <AppFooter />
   <FloatingActions />
   <ToastHost />

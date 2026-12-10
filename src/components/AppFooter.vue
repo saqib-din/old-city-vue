@@ -46,17 +46,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 <template>
   <footer class="footer">
-    <svg class="foot-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 0h1440v22c-160 26-330 40-520 30S560 8 380 10 90 34 0 44Z" />
-    </svg>
     <div class="foot-glow" aria-hidden="true"></div>
     <div class="container">
-      <div class="foot-contact">
-        <a :href="'tel:' + c.site.phones[0].href" class="fc"><i class="bi bi-telephone-fill"></i><div><small>{{ $t('footer.callYard') }}</small><b class="ltr">{{ c.site.phones[0].label }}</b></div></a>
-        <a :href="wa()" target="_blank" rel="noopener" class="fc"><i class="bi bi-whatsapp"></i><div><small>{{ $t('footer.waQuote') }}</small><b class="ltr">{{ c.site.whatsappLabel }}</b></div></a>
-        <RouterLink to="/contact" class="fc"><i class="bi bi-geo-alt-fill"></i><div><small>{{ $t('footer.visit') }}</small><b>{{ c.site.addressShort }}</b></div></RouterLink>
-      </div>
-
       <div class="foot-grid">
         <div class="fcol brand-col">
           <RouterLink to="/" :aria-label="$t('brand.homeAria')"><BrandLogo on-dark /></RouterLink>
