@@ -94,34 +94,59 @@ onBeforeUnmount(() => {
 
           <div class="menu-wrap" ref="menuWrap" @mouseleave="move()">
             <ul class="menu">
-              <li><RouterLink to="/" data-key="home" :class="{ active: activeKey === 'home' }" @mouseenter="move($event.currentTarget)">Home</RouterLink></li>
               <li>
-                <RouterLink to="/products" data-key="products" :class="{ active: activeKey === 'products' }" @mouseenter="move($event.currentTarget)">Products <i class="bi bi-chevron-down"></i></RouterLink>
-                <div class="dd"><div class="dd-in">
-                  <RouterLink v-for="p in products" :key="p.slug" class="dd-item" :to="'/products/' + p.slug">
-                    <span class="dd-ic"><i class="bi" :class="p.icon"></i></span>
-                    <span><b>{{ p.name }}</b><small>{{ p.bestFor }}</small></span>
-                  </RouterLink>
-                  <div class="dd-foot"><span>Need a custom order?</span><RouterLink to="/quote">Get a quote <i class="bi bi-arrow-right"></i></RouterLink></div>
-                </div></div>
+                <RouterLink to="/" data-key="home" :class="{ active: activeKey === 'home' }"
+                  @mouseenter="move($event.currentTarget)">Home</RouterLink>
               </li>
               <li>
-                <RouterLink to="/about" data-key="about" :class="{ active: activeKey === 'about' }" @mouseenter="move($event.currentTarget)">About <i class="bi bi-chevron-down"></i></RouterLink>
-                <div class="dd"><div class="dd-in sm">
-                  <RouterLink class="dd-item" to="/about"><span class="dd-ic"><i class="bi bi-building-check"></i></span><span><b>About Us</b><small>Our story &amp; mission</small></span></RouterLink>
-                  <RouterLink class="dd-item" to="/license"><span class="dd-ic"><i class="bi bi-patch-check-fill"></i></span><span><b>Trade License</b><small>No. {{ site.license }} · view &amp; download</small></span></RouterLink>
-                </div></div>
+                <RouterLink to="/products" data-key="products" :class="{ active: activeKey === 'products' }"
+                  @mouseenter="move($event.currentTarget)">Products <i class="bi bi-chevron-down"></i></RouterLink>
+                <div class="dd">
+                  <div class="dd-in">
+                    <RouterLink v-for="p in products" :key="p.slug" class="dd-item" :to="'/products/' + p.slug">
+                      <span class="dd-ic"><i class="bi" :class="p.icon"></i></span>
+                      <span><b>{{ p.name }}</b><small>{{ p.bestFor }}</small></span>
+                    </RouterLink>
+                    <div class="dd-foot"><span>Need a custom order?</span>
+                      <RouterLink to="/quote">Get a quote <i class="bi bi-arrow-right"></i></RouterLink>
+                    </div>
+                  </div>
+                </div>
               </li>
-              <li><RouterLink to="/faq" data-key="faq" :class="{ active: activeKey === 'faq' }" @mouseenter="move($event.currentTarget)">FAQ</RouterLink></li>
-              <li><RouterLink to="/contact" data-key="contact" :class="{ active: activeKey === 'contact' }" @mouseenter="move($event.currentTarget)">Contact</RouterLink></li>
+              <li>
+                <RouterLink to="/about" data-key="about" :class="{ active: activeKey === 'about' }"
+                  @mouseenter="move($event.currentTarget)">About <i class="bi bi-chevron-down"></i></RouterLink>
+                <div class="dd">
+                  <div class="dd-in sm">
+                    <RouterLink class="dd-item" to="/about"><span class="dd-ic"><i
+                          class="bi bi-building-check"></i></span><span><b>About Us</b><small>Our story &amp;
+                          mission</small></span></RouterLink>
+                    <RouterLink class="dd-item" to="/license"><span class="dd-ic"><i
+                          class="bi bi-patch-check-fill"></i></span><span><b>Trade License</b><small>No. {{ site.license
+                          }} · view &amp; download</small></span></RouterLink>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <RouterLink to="/faq" data-key="faq" :class="{ active: activeKey === 'faq' }"
+                  @mouseenter="move($event.currentTarget)">FAQ</RouterLink>
+              </li>
+              <li>
+                <RouterLink to="/contact" data-key="contact" :class="{ active: activeKey === 'contact' }"
+                  @mouseenter="move($event.currentTarget)">Contact</RouterLink>
+              </li>
             </ul>
-            <span class="menu-ind" :style="{ width: ind.w + 'px', transform: `translateX(${ind.x}px)`, opacity: ind.o }"></span>
+            <span class="menu-ind"
+              :style="{ width: ind.w + 'px', transform: `translateX(${ind.x}px)`, opacity: ind.o }"></span>
           </div>
 
           <div class="nav-cta">
-            <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost btn-sm btn-phone"><i class="bi bi-telephone-fill"></i> {{ site.phones[0].label }}</a>
-            <RouterLink to="/quote" class="btn btn-gold btn-sm">Get a Quote <i class="bi bi-arrow-right"></i></RouterLink>
-            <button class="burger" aria-label="Open menu" aria-controls="drawer" @click="setDrawer(true)"><span></span><span></span><span></span></button>
+            <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost btn-sm btn-phone"><i
+                class="bi bi-telephone-fill"></i> {{ site.phones[0].label }}</a>
+            <RouterLink to="/quote" class="btn btn-gold btn-sm">Get a Quote <i class="bi bi-arrow-right"></i>
+            </RouterLink>
+            <button class="burger" aria-label="Open menu" aria-controls="drawer"
+              @click="setDrawer(true)"><span></span><span></span><span></span></button>
           </div>
         </nav>
       </div>
@@ -132,12 +157,16 @@ onBeforeUnmount(() => {
   <div class="drawer-ov" :class="{ show: drawer }" @click="setDrawer(false)"></div>
   <aside id="drawer" class="drawer" :class="{ open: drawer }" :aria-hidden="!drawer" aria-label="Mobile menu">
     <div class="dr-head">
-      <RouterLink to="/" class="brand"><img src="/logo.png" alt="Old City Logo" @error="$event.target.style.display = 'none'" /><span class="bt"><strong>OLD CITY</strong><small>SAND WASHING LLC</small></span></RouterLink>
+      <RouterLink to="/" class="brand"><img src="/logo.png" alt="Old City Logo"
+          @error="$event.target.style.display = 'none'" /><span class="bt"><strong>OLD CITY</strong><small>SAND WASHING
+            LLC</small></span></RouterLink>
       <button class="dr-close" aria-label="Close menu" @click="setDrawer(false)"><i class="bi bi-x-lg"></i></button>
     </div>
     <nav class="dr-nav">
       <template v-for="n in dnav" :key="n.key">
-        <RouterLink :to="n.to" :class="{ active: route.path === n.to || (n.to === '/products' && route.path.startsWith('/products')) }"><i class="bi" :class="n.icon"></i> {{ n.label }}</RouterLink>
+        <RouterLink :to="n.to"
+          :class="{ active: route.path === n.to || (n.to === '/products' && route.path.startsWith('/products')) }"><i
+            class="bi" :class="n.icon"></i> {{ n.label }}</RouterLink>
         <div v-if="n.key === 'products'" class="dr-sub">
           <RouterLink v-for="p in products" :key="p.slug" :to="'/products/' + p.slug">{{ p.name }}</RouterLink>
         </div>
@@ -145,8 +174,10 @@ onBeforeUnmount(() => {
     </nav>
     <div class="dr-foot">
       <RouterLink to="/quote" class="btn btn-gold">Get a Free Quote <i class="bi bi-arrow-right"></i></RouterLink>
-      <a :href="waLink()" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bi bi-whatsapp"></i> WhatsApp Us</a>
-      <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost"><i class="bi bi-telephone-fill"></i> {{ site.phones[0].label }}</a>
+      <a :href="waLink()" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bi bi-whatsapp"></i> WhatsApp
+        Us</a>
+      <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost"><i class="bi bi-telephone-fill"></i> {{
+        site.phones[0].label }}</a>
       <small>License No. {{ site.license }} · Ras Al Khor, Dubai</small>
     </div>
   </aside>

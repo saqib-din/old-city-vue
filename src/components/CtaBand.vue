@@ -15,7 +15,8 @@ defineProps({
         <p>{{ text }}</p>
         <div class="hero-cta" style="margin-bottom:0">
           <RouterLink to="/quote" class="btn btn-gold">Get a Free Quote</RouterLink>
-          <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost"><i class="bi bi-telephone-fill"></i> Call {{ site.phones[0].label }}</a>
+          <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost"><i class="bi bi-telephone-fill"></i> Call {{
+            site.phones[0].label }}</a>
         </div>
       </div>
     </div>
