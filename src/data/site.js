@@ -78,12 +78,12 @@ export const materials = [
     img: '/img/white-sand.webp',
     tint: '#e9dcc3',
     density: 1.6,
-    short: 'Fully washed beach sand for plaster, surface preparation, play areas and reclamation.',
+    short: 'Clean washed beach sand for plastering, paving beds, play areas and land reclamation.',
     overview:
-      'Our white sand is beach sand that is washed at our Ras Al Khor plant to remove silt, shell and fines. It is supplied in two grades: Grade A, fully washed and screened, and Grade B, unfiltered for bulk and reclamation work. It is the go-to sand for wall plastering, paver bedding, children’s play areas and man-made beaches.',
+      'White sand starts as beach sand and is washed at the Ras Al Khor plant to take out silt, shell and fine dust. It comes in two grades: Grade A is washed and screened for finishing work, while Grade B is left unscreened for filling and reclamation. Contractors use it for wall plaster, interlock bedding, children’s play areas and man-made beaches.',
     grades: [
-      { t: 'Grade A', d: 'Fully washed and screened — clean, bright and consistent for finishing work.' },
-      { t: 'Grade B', d: 'Unfiltered beach sand — economical for reclamation, filling and bulk works.' }
+      { t: 'Grade A', d: 'Washed and screened — bright, clean and even for finishing jobs.' },
+      { t: 'Grade B', d: 'Unscreened beach sand — a lower-cost choice for filling and reclamation.' }
     ],
     spec: [
       { k: 'Material', v: 'Beach sand, washed' },
@@ -94,9 +94,9 @@ export const materials = [
     ],
     uses: ['Wall plastering', 'Children’s playgrounds & sandpits', 'Landscaping', 'Artificial beaches', 'Beach volleyball & sports', 'Paver bedding', 'General construction'],
     faqs: [
-      { q: 'What is the difference between Grade A and Grade B?', a: 'Grade A is fully washed and screened for finishing work such as plaster and play areas. Grade B is unfiltered and used where volume matters more than appearance, such as filling and reclamation.' },
-      { q: 'Can you supply in bags?', a: 'Yes. Besides bulk tipper loads we can supply 1–2 tonne jumbo bags for sites with limited storage space.' },
-      { q: 'What is the minimum order?', a: 'The minimum order is one pickup load of 3 m³.' }
+      { q: 'How do Grade A and Grade B differ?', a: 'Grade A is washed and screened, so it suits plaster, play areas and other visible work. Grade B is not screened and is used where volume counts more than finish, such as filling and reclamation.' },
+      { q: 'Is bagged sand available?', a: 'Yes. Alongside tipper loads we supply 1–2 tonne jumbo bags for sites with little storage space.' },
+      { q: 'What is the smallest order?', a: 'One pickup load of 3 m³.' }
     ]
   },
   {
@@ -107,14 +107,14 @@ export const materials = [
     img: '/img/black-sand.jpg',
     tint: '#3a3a3c',
     density: 1.6,
-    short: 'Dark, sharp sand used in dry-mix mortar with OPC and black cement.',
+    short: 'Sharp, dark sand for dry-mix mortar with OPC or black cement.',
     overview:
-      'Black sand is a sharp, dark sand favoured by block factories and dry-mix producers. Combined with OPC or black cement it gives strong mortar and blocks with a uniform dark finish. We stock it at our Dubai yard and deliver on our own tipper fleet.',
+      'Black sand has angular, dark grains that bind well in mortar. Block factories and dry-mix plants blend it with OPC or black cement for strong blocks and mortar with an even dark colour. We keep it in stock at the Dubai yard and deliver it on our own tippers.',
     spec: [{ k: 'Material', v: 'Black sand, screened' }, { k: 'Main use', v: 'Dry mix with OPC / black cement' }, { k: 'Bulk density', v: '≈ 1.6 t/m³ (loose)' }, commonSupply, sieve],
     uses: ['Dry-mix mortar', 'Cement block production', 'Masonry & plaster mixes', 'Construction filling'],
     faqs: [
-      { q: 'What is black sand mainly used for?', a: 'Mostly in dry-mix mortar and block production together with OPC or black cement.' },
-      { q: 'Do you deliver to block factories?', a: 'Yes — repeat bulk deliveries on 20 m³ and 45 m³ trucks are our everyday work.' }
+      { q: 'Where is black sand mainly used?', a: 'In dry-mix mortar and block making, blended with OPC or black cement.' },
+      { q: 'Can you supply block factories regularly?', a: 'Yes — repeat bulk deliveries on 20 m³ and 45 m³ trucks are part of our daily work.' }
     ]
   },
   {
@@ -125,14 +125,14 @@ export const materials = [
     img: '/img/red-sand.jpg',
     tint: '#c9733f',
     density: 1.55,
-    short: 'Red dune sand and sweet soil for interlock, blocks, agriculture and landscaping.',
+    short: 'Red dune sand and sweet soil for interlock, blocks, farming and landscaping.',
     overview:
-      'Red sand — also known as dune sand or sweet soil — is a fine desert sand with a natural red tone. It is used for interlock tile bedding, cement block production, agriculture and landscaping. Sweet soil is the preferred base for lawns and planting beds.',
+      'Red sand, also called dune sand or sweet soil, is a fine desert sand with a warm natural colour. It is used as bedding under interlock paving, in block production, on farms and in landscaping, and the sweet-soil grade is a good base for lawns and planting beds.',
     spec: [{ k: 'Material', v: 'Red dune sand / sweet soil' }, { k: 'Texture', v: 'Fine, rounded grains' }, { k: 'Bulk density', v: '≈ 1.55 t/m³ (loose)' }, commonSupply, sieve],
     uses: ['Interlock tile bedding', 'Cement blocks', 'Agriculture & farming', 'Landscaping & lawns', 'Planting beds'],
     faqs: [
-      { q: 'What is sweet soil?', a: 'Sweet soil is a red sand with low salt content that is ideal for planting, lawns and agriculture.' },
-      { q: 'Is red sand suitable for interlock?', a: 'Yes, it is commonly used as bedding sand for interlock paving.' }
+      { q: 'What does “sweet soil” mean?', a: 'It is red sand with a low salt content, which makes it suitable for lawns, planting and farming.' },
+      { q: 'Can red sand be used under interlock?', a: 'Yes, it is a common bedding sand for interlock paving.' }
     ]
   },
   {
@@ -143,14 +143,14 @@ export const materials = [
     img: '/img/silica-sand.jpg',
     tint: '#f3efe6',
     density: 1.5,
-    short: 'Over 95% purity silica sand for golf courses, beach clubs and specialist uses.',
+    short: 'Bright silica sand above 95% purity for golf courses, beach clubs and specialist work.',
     overview:
-      'Our silica sand has a silica content of over 95%, giving a bright, clean and uniform sand. It is chosen for golf bunkers, beach clubs, hotel beaches and other applications where colour, cleanliness and drainage are important.',
+      'Our silica sand contains more than 95% silica, which gives it a bright, clean and even look. It is chosen for golf bunkers, beach clubs, hotel beaches and other places where colour, cleanliness and drainage matter.',
     spec: [{ k: 'Purity', v: 'SiO₂ > 95%' }, { k: 'Colour', v: 'Bright white' }, { k: 'Bulk density', v: '≈ 1.5 t/m³ (loose)' }, commonSupply, sieve],
     uses: ['Golf course bunkers', 'Beach clubs & hotels', 'Sports surfaces', 'Filtration & specialist use'],
     faqs: [
-      { q: 'How pure is your silica sand?', a: 'Over 95% silica content. A test certificate can be shared on request.' },
-      { q: 'Is it suitable for golf bunkers?', a: 'Yes, it is one of its most common uses thanks to its colour and drainage.' }
+      { q: 'How pure is the silica sand?', a: 'Silica content is above 95%. We can share a test certificate on request.' },
+      { q: 'Does it work for golf bunkers?', a: 'Yes — its colour and drainage make it one of the most popular bunker sands.' }
     ]
   },
   {
@@ -161,14 +161,14 @@ export const materials = [
     img: '/img/play-sand.jpg',
     tint: '#efe2c8',
     density: 1.6,
-    short: 'Washed, 3 mm screened and shell-free — soft and safe for children’s play areas.',
+    short: 'Soft, washed sand screened to 3 mm with no shells — safe for children’s play areas.',
     overview:
-      'Play area sand is beach sand that is washed and passed through a 3 mm screen so it is soft, clean and free of shells and sharp particles. It is supplied to schools, nurseries, parks, villas and hotels for sandpits and playgrounds.',
+      'Play area sand is washed beach sand passed through a 3 mm screen, leaving it soft, clean and free from shells and sharp bits. Schools, nurseries, parks, villas and hotels order it for sandpits and playgrounds.',
     spec: [{ k: 'Material', v: 'Washed beach sand' }, { k: 'Screen', v: '3 mm · shell-free' }, { k: 'Bulk density', v: '≈ 1.6 t/m³ (loose)' }, { k: 'Supply', v: 'Bulk loads or jumbo bags' }, sieve],
     uses: ['School & nursery playgrounds', 'Sandpits', 'Parks & community areas', 'Villas & hotel kids clubs'],
     faqs: [
-      { q: 'Is the sand safe for children?', a: 'It is washed and screened to 3 mm, removing shells and sharp particles, so it is soft underfoot.' },
-      { q: 'Can a small quantity be delivered to a villa?', a: 'Yes — our 3 m³ pickup is made for villas and tight access.' }
+      { q: 'Is it safe for children?', a: 'Yes. It is washed and screened to 3 mm, which removes shells and sharp particles and keeps it soft underfoot.' },
+      { q: 'Can you deliver a small amount to a villa?', a: 'Yes — our 3 m³ pickup is ideal for villas and narrow access.' }
     ]
   },
   {
@@ -179,14 +179,14 @@ export const materials = [
     img: '/img/filling-sand.jpg',
     tint: '#cdb08a',
     density: 1.6,
-    short: 'Excavated and hauled on our own fleet for back-filling, levelling and site raising.',
+    short: 'Excavated sand, hauled on our own trucks, for back-filling, levelling and raising plots.',
     overview:
-      'Filling sand (dafan) is excavated and hauled on our own trucks and machinery, which keeps the price competitive for large volumes. It is used for back-filling around foundations, raising plot levels and general earthworks.',
+      'Filling sand (dafan) is dug and transported with our own machines and trucks, which keeps large volumes affordable. It is used to back-fill around foundations, raise plot levels and complete general earthworks.',
     spec: [{ k: 'Material', v: 'Excavated filling sand' }, { k: 'Use', v: 'Back-filling & levelling' }, { k: 'Bulk density', v: '≈ 1.6 t/m³ (loose)' }, commonSupply, { k: 'Testing', v: 'Compaction tests on request' }],
     uses: ['Back-filling foundations', 'Raising plot levels', 'Site levelling', 'Earthworks'],
     faqs: [
-      { q: 'Can you also spread and compact it?', a: 'Yes. With our loaders and compactors we can supply, spread and compact on site.' },
-      { q: 'What volumes can you handle?', a: 'The group supplies 1,800 – 2,700 m³ per day across all materials.' }
+      { q: 'Can you spread and compact it too?', a: 'Yes. Our loaders and rollers can place and compact the sand after delivery.' },
+      { q: 'How much can you deliver?', a: 'Across all materials the group sends out 1,800 – 2,700 m³ per day.' }
     ]
   },
   {
@@ -197,14 +197,14 @@ export const materials = [
     img: '/img/road-base.webp',
     tint: '#9a8a76',
     density: 2.0,
-    short: 'Quarry-crushed road base from RAK and Fujairah crushers for roads and foundations.',
+    short: 'Crushed quarry road base from RAK and Fujairah for roads, yards and foundations.',
     overview:
-      'Road base and sub-base material is produced at quarry crushers in Ras Al Khaimah and Fujairah. It is graded for strong compaction under roads, car parks, yards and heavy-duty foundations. A recycled road base alternative is available from our own plant.',
+      'Road base and sub-base are crushed at quarries in Ras Al Khaimah and Fujairah and graded to compact firmly under roads, car parks, yards and heavy foundations. If budget is tight, recycled road base from our own plant is a good alternative.',
     spec: [{ k: 'Source', v: 'RAK & Fujairah quarry crushers' }, { k: 'Use', v: 'Road base / sub-base layers' }, { k: 'Bulk density', v: '≈ 2.0 t/m³ (loose)' }, { k: 'Minimum order', v: '20 m³' }, { k: 'Testing', v: 'CBR & grading on request' }],
     uses: ['Road construction', 'Car parks & yards', 'Heavy-duty foundations', 'Temporary access roads'],
     faqs: [
-      { q: 'What is the minimum order for road base?', a: 'Road base is supplied from 20 m³ (one 6-wheel tipper).' },
-      { q: 'Do you have a cheaper option?', a: 'Yes — recycled road base from our Ras Al Khor plant is an economical alternative.' }
+      { q: 'What is the minimum road base order?', a: '20 m³, which is one six-wheel tipper.' },
+      { q: 'Is there a lower-cost option?', a: 'Yes — recycled road base from our Ras Al Khor plant costs less than quarry material.' }
     ]
   },
   {
@@ -216,14 +216,14 @@ export const materials = [
     hero: '/img/plant-1.jpg',
     tint: '#8c8378',
     density: 1.9,
-    short: 'Crushed from construction & demolition waste at our plant — excellent CBR values.',
+    short: 'Made from crushed construction and demolition waste at our plant, with strong CBR results.',
     overview:
-      'Recycled road base is crushed and screened from construction and demolition waste at our Ras Al Khor plant. It reaches excellent CBR values, costs less than quarry material and keeps waste out of landfill — the sustainable choice for sub-base and temporary roads.',
+      'Recycled road base is crushed and screened from construction and demolition waste at our Ras Al Khor plant. It reaches strong CBR values, costs less than quarry stone and keeps waste out of landfill, making it a sensible choice for sub-base layers and temporary roads.',
     spec: [{ k: 'Source', v: 'Recycled C&D waste — Ras Al Khor plant' }, { k: 'Performance', v: 'Excellent CBR values' }, { k: 'Bulk density', v: '≈ 1.9 t/m³ (loose)' }, commonSupply, { k: 'Testing', v: 'CBR test on request' }],
     uses: ['Sub-base layers', 'Temporary roads & parking', 'Site access & yards', 'Back-filling'],
     faqs: [
-      { q: 'Is recycled road base as strong as quarry road base?', a: 'For most sub-base and temporary works it performs very well, with excellent CBR values. Test results can be shared.' },
-      { q: 'Where is it produced?', a: 'At our own crushing plant in Ras Al Khor Industrial Area 1, Dubai.' }
+      { q: 'Does recycled base perform like quarry base?', a: 'For most sub-base and temporary works it performs very well, with strong CBR results that we can share.' },
+      { q: 'Where is it made?', a: 'At our crushing plant in Ras Al Khor Industrial Area 1, Dubai.' }
     ]
   },
   {
@@ -234,14 +234,14 @@ export const materials = [
     img: '/img/aggregate.webp',
     tint: '#7d7c78',
     density: 1.5,
-    short: 'Crushed gravel in 3/4, 3/8, 3/16 and 20–40 mm — bulk or bagged.',
+    short: 'Crushed stone in 3/4, 3/8, 3/16 and 20–40 mm, in bulk or in bags.',
     overview:
-      'Crushed aggregate is supplied in the standard UAE sizes — 3/4, 3/8, 3/16 and 20–40 mm — for concrete, drainage, base layers and landscaping. Available in bulk tipper loads or bags.',
+      'We supply crushed aggregate in the sizes most used in the UAE — 3/4, 3/8, 3/16 and 20–40 mm — for concrete, drainage, base layers and landscaping. It can be delivered loose by tipper or packed in bags.',
     spec: [{ k: 'Sizes', v: '3/4" · 3/8" · 3/16" · 20–40 mm' }, { k: 'Use', v: 'Concrete, drainage, base layers' }, { k: 'Bulk density', v: '≈ 1.5 t/m³ (loose)' }, { k: 'Supply', v: 'Bulk loads or bags' }, sieve],
     uses: ['Concrete production', 'Drainage layers', 'Base layers', 'Pipe bedding', 'Landscaping'],
     faqs: [
-      { q: 'Which sizes do you stock?', a: '3/4", 3/8", 3/16" and 20–40 mm.' },
-      { q: 'Can I buy bagged aggregate?', a: 'Yes — bags are available as well as bulk loads.' }
+      { q: 'Which sizes are in stock?', a: '3/4", 3/8", 3/16" and 20–40 mm.' },
+      { q: 'Can I order aggregate in bags?', a: 'Yes, bagged aggregate is available as well as bulk loads.' }
     ]
   },
   {
@@ -252,14 +252,14 @@ export const materials = [
     img: '/img/gravel.svg',
     tint: '#b9a58a',
     density: 1.5,
-    short: 'Coloured decorative limestone gravel from Oman for gardens and landscapes.',
+    short: 'Coloured limestone gravel from Oman for gardens, paths and landscapes.',
     overview:
-      'Decorative landscaping gravel is coloured limestone sourced from Oman. It is used for gardens, pathways, villa landscaping, hotel grounds and feature areas where colour and finish matter.',
+      'Our decorative gravel is coloured limestone sourced from Oman. Landscapers use it for gardens, walkways, villa grounds, hotels and feature areas where colour and finish are part of the design.',
     spec: [{ k: 'Material', v: 'Coloured limestone (Oman)' }, { k: 'Use', v: 'Decorative landscaping' }, { k: 'Bulk density', v: '≈ 1.5 t/m³ (loose)' }, { k: 'Supply', v: 'Bulk loads or bags' }, { k: 'Samples', v: 'Colour samples on request' }],
     uses: ['Gardens & pathways', 'Villa landscaping', 'Hotels & resorts', 'Feature & rock gardens'],
     faqs: [
-      { q: 'Which colours are available?', a: 'Several natural limestone colours. Ask us for current stock and samples.' },
-      { q: 'Do you deliver small quantities?', a: 'Yes, from a 3 m³ pickup load.' }
+      { q: 'What colours can I choose?', a: 'Several natural limestone colours — ask us for current stock and samples.' },
+      { q: 'Do you deliver small quantities?', a: 'Yes, starting from a 3 m³ pickup load.' }
     ]
   }
 ]
@@ -274,9 +274,9 @@ export const services = [
     hero: '/img/eq-wa380.jpg',
     cover: 'plant-5',
     icon: 'bi-water',
-    short: 'Beach nourishment and profiling for five-star hotels, island resorts and events.',
+    short: 'Beach nourishment and shaping for luxury hotels, island resorts and events.',
     overview:
-      'We build, nourish and re-profile beaches — supplying the washed sand and running the machines that place and shape it. The group has delivered 30+ marine projects for five-star hotels, private island resorts and major events including the FIFA Beach Soccer World Cup, as well as beach nourishment at Bluewaters Island in front of Ain Dubai.',
+      'We create, top up and reshape beaches — supplying the washed sand and running the machines that place and grade it. The group has completed more than 30 coastal projects for luxury hotels, private island resorts and large events such as the FIFA Beach Soccer World Cup, including beach nourishment on Bluewaters Island facing Ain Dubai.',
     features: ['Washed beach sand supply', 'Beach profiling & re-shaping', 'Beach nourishment', 'Event beaches & sports courts', 'Marine earthworks', 'Own loaders & excavators'],
     highlights: [{ n: '30+', t: 'Marine projects' }, { n: 'Bluewaters', t: 'Island beach nourishment' }, { n: 'FIFA', t: 'Beach Soccer World Cup' }]
   },
@@ -288,9 +288,9 @@ export const services = [
     hero: '/img/plant-3.jpg',
     cover: 'plant-3',
     icon: 'bi-cone-striped',
-    short: 'Excavation sub-contracting with DM permits, our own machines and our own trucks.',
+    short: 'Excavation subcontracting with DM permits, our own machines and our own trucks.',
     overview:
-      'We take on excavation as a sub-contractor — from basements and foundations to bulk dig and trenching — and handle the Dubai Municipality permits. Because we own the excavators, loaders and tippers, we can dig, haul away and back-fill without waiting on third parties.',
+      'We work as an excavation subcontractor on basements, foundations, bulk digs and trenches, and we take care of the Dubai Municipality permits. Owning the excavators, loaders and tippers means we can dig, cart away and back-fill without relying on outside suppliers.',
     features: ['Bulk & basement excavation', 'Trenching', 'Back-filling & compaction', 'Muck-away haulage', 'DM permit handling', 'Own fleet & operators'],
     highlights: [{ n: 'DM', t: 'Permits handled' }, { n: '15+', t: 'Machines' }, { n: '45 m³', t: 'Trailer haulage' }]
   },
@@ -302,9 +302,9 @@ export const services = [
     hero: '/img/eq-case.jpg',
     cover: 'plant-1',
     icon: 'bi-sign-merge-right-fill',
-    short: 'Temporary roads and parking areas on desert land — supplied, laid and CBR-tested.',
+    short: 'Temporary roads and parking on open desert land — supplied, laid and CBR-tested.',
     overview:
-      'For events, labour camps and construction sites we build temporary roads and parking areas on desert land. We supply road base or recycled road base, spread, level and compact it with our own machines, and carry out CBR testing so the surface is ready for traffic.',
+      'For events, labour camps and building sites we lay temporary roads and car parks on desert ground. We bring quarry or recycled road base, spread, level and compact it with our machines, then run CBR tests so the surface is ready to take traffic.',
     features: ['Temporary access roads', 'Parking areas on desert land', 'Road base / recycled base supply', 'Grading & compaction', 'CBR testing', 'Event & camp sites'],
     highlights: [{ n: 'CBR', t: 'Tested surfaces' }, { n: 'Turnkey', t: 'Supply + lay + compact' }, { n: 'Recycled', t: 'Base option' }]
   },
@@ -316,9 +316,9 @@ export const services = [
     hero: '/img/eq-volvo.webp',
     cover: 'plant-6',
     icon: 'bi-gear-wide-connected',
-    short: 'Wheel loaders, excavators, backhoes, compactors and skid steers — with operators.',
+    short: 'Loaders, excavators, backhoes, rollers and skid steers — with operators.',
     overview:
-      'Hire wheel loaders, crawler excavators, backhoes, compactors and skid steers on daily, weekly or monthly terms. Every machine comes with a certified operator, third-party inspection and CPM insurance — bare hire is available on request.',
+      'Rent wheel loaders, crawler excavators, backhoes, rollers and skid steers by the day, week or month. Each machine comes with a certified operator, third-party inspection and CPM insurance, and hire without an operator can be arranged on request.',
     features: ['10-hour shifts', 'Certified operators', 'Third-party inspected', 'CPM insured', 'Daily · weekly · monthly', 'Bare hire on request'],
     highlights: [{ n: '10 h', t: 'Per shift' }, { n: '3rd-party', t: 'Certified inspection' }, { n: 'CPM', t: 'Fully insured' }],
     rental: true
@@ -350,17 +350,17 @@ export const group = [
 ]
 
 export const faqs = [
-  { cat: 'Materials', q: 'Which materials do you supply?', a: 'White (washed / beach), black, red, silica, play area and filling sand, plus road base, recycled road base, crushed aggregate and decorative landscaping gravel.' },
-  { cat: 'Materials', q: 'Are you a supplier or a trader?', a: 'A supplier. Our group runs its own sand washing plant, crusher, tipper fleet and operators — material does not pass through middlemen.' },
-  { cat: 'Materials', q: 'How much can you supply per day?', a: 'Between 1,800 and 2,700 m³ per day — roughly 40 to 60 three-axle trailers.' },
-  { cat: 'Ordering & Delivery', q: 'What is the minimum order?', a: '3 m³ (one pickup load) for most materials. Road base starts from 20 m³.' },
-  { cat: 'Ordering & Delivery', q: 'Do you deliver the same day?', a: 'Often, yes — order in the morning and we will try to deliver the same day, subject to stock and truck restriction hours.' },
-  { cat: 'Ordering & Delivery', q: 'Where do you deliver?', a: 'Dubai, Jebel Ali and Sharjah from our Ras Al Khor and Al Sajaa yards. Ask us about other emirates.' },
-  { cat: 'Ordering & Delivery', q: 'What are the truck restriction hours?', a: 'Heavy trucks cannot move in Dubai during 06:00–09:30, 12:00–15:00 and 17:00–20:00, so deliveries are planned around those windows.' },
-  { cat: 'Ordering & Delivery', q: 'Can you price a full BOQ or tender?', a: 'Yes. Send your BOQ or material schedule and we will return a full priced quotation.' },
-  { cat: 'Services', q: 'Do your hired machines come with operators?', a: 'Yes — each machine comes with a certified operator, third-party inspection and CPM insurance. Bare hire is available on request.' },
-  { cat: 'Company', q: 'Is Old City licensed?', a: 'Yes. Old City Trading L.L.C holds Dubai Commercial License No. 1667048 (Register No. 2952614) for building & construction materials trading, valid until 17/11/2027. The full license can be viewed and downloaded on our Trade License page.' },
-  { cat: 'Company', q: 'Which group is Old City part of?', a: 'Old City Trading L.L.C is part of the same group as MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC, Old City Sand Washing LLC and Old City C&D Waste Recycling LLC.' }
+  { cat: 'Materials', q: 'What materials can you supply?', a: 'Washed white, black, red, silica, play area and filling sand, along with quarry and recycled road base, crushed aggregate and decorative landscaping gravel.' },
+  { cat: 'Materials', q: 'Do you produce the material or resell it?', a: 'We produce it. The group runs its own washing plant, crusher, tipper fleet and operators, so there is no middleman between the stockpile and your site.' },
+  { cat: 'Materials', q: 'What is your daily capacity?', a: 'Between 1,800 and 2,700 m³ a day — about 40 to 60 three-axle trailer loads.' },
+  { cat: 'Ordering & Delivery', q: 'What is the smallest order you accept?', a: 'One 3 m³ pickup load for most materials. Road base starts at 20 m³.' },
+  { cat: 'Ordering & Delivery', q: 'Can you deliver on the same day?', a: 'Often yes. Orders placed in the morning can usually go out the same day, depending on stock and truck-ban hours.' },
+  { cat: 'Ordering & Delivery', q: 'Which areas do you cover?', a: 'Dubai, Jebel Ali and Sharjah, from our yards in Ras Al Khor and Al Sajaa. Ask us about deliveries to other emirates.' },
+  { cat: 'Ordering & Delivery', q: 'When are trucks not allowed on Dubai roads?', a: 'Heavy trucks are restricted in Dubai from 06:00–09:30, 12:00–15:00 and 17:00–20:00, so we schedule deliveries outside those hours.' },
+  { cat: 'Ordering & Delivery', q: 'Can you price a whole BOQ or tender?', a: 'Yes. Send the BOQ or material schedule and we will return one complete quotation.' },
+  { cat: 'Services', q: 'Do hired machines include an operator?', a: 'Yes — every machine is supplied with a certified operator, third-party inspection and CPM insurance. Hire without an operator is possible on request.' },
+  { cat: 'Company', q: 'Is Old City a licensed company?', a: 'Yes. Old City Trading L.L.C holds Dubai Commercial License No. 1667048 (Register No. 2952614) for building and construction materials trading, valid until 17/11/2027. You can view and download the full license on our Trade License page.' },
+  { cat: 'Company', q: 'Which group does Old City belong to?', a: 'Old City Trading L.L.C is a sister company of MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC, Old City Sand Washing LLC and Old City C&D Waste Recycling LLC.' }
 ]
 
 export const findMaterial = (slug) => materials.find((m) => m.slug === slug)
