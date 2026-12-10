@@ -1,6 +1,7 @@
 import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
+import { i18n, localeReady } from "./i18n";
 import "./assets/main.css";
 
 const app = createApp(App);
@@ -50,4 +51,4 @@ app.directive("count", {
   },
 });
 
-app.use(router).mount("#app");
+localeReady.finally(() => app.use(i18n).use(router).mount("#app"));

@@ -6,8 +6,9 @@
 export const site = {
   name: 'Old City Sand Washing L.L.C',
   short: 'Old City',
-  license: '901825',
-  reg: '1784720',
+  // Trade license shown on the site: OLD CITY TRADING L.L.C (see ./license.js)
+  license: '1667048',
+  reg: '2952614',
   founded: 2021,
   groupSince: 2015,
   address: '5 16A Street, Ras Al Khor Industrial Area 1, Dubai, UAE',
@@ -21,8 +22,8 @@ export const site = {
   whatsappLabel: '+971 56 139 0087',
   hours: 'Mon – Sat · 08:00 – 18:00',
   hoursNote: 'Closed on Sundays',
-  licenseIssued: '25/08/2020',
-  licenseExpires: '24/08/2026',
+  licenseIssued: '18/11/2026',
+  licenseExpires: '17/11/2027',
   mapSrc:
     'https://www.google.com/maps?q=Ras%20Al%20Khor%20Industrial%20Area%201%2C%20Dubai&output=embed'
 }
@@ -271,6 +272,7 @@ export const services = [
     tag: 'Marine contracting',
     img: '/img/beach-profiling.jpg',
     hero: '/img/eq-wa380.jpg',
+    cover: 'plant-5',
     icon: 'bi-water',
     short: 'Beach nourishment and profiling for five-star hotels, island resorts and events.',
     overview:
@@ -284,6 +286,7 @@ export const services = [
     tag: 'Earthworks',
     img: '/img/excavation.jpg',
     hero: '/img/plant-3.jpg',
+    cover: 'plant-3',
     icon: 'bi-cone-striped',
     short: 'Excavation sub-contracting with DM permits, our own machines and our own trucks.',
     overview:
@@ -297,6 +300,7 @@ export const services = [
     tag: 'Roads & parking',
     img: '/img/road-works.jpg',
     hero: '/img/eq-case.jpg',
+    cover: 'plant-1',
     icon: 'bi-sign-merge-right-fill',
     short: 'Temporary roads and parking areas on desert land — supplied, laid and CBR-tested.',
     overview:
@@ -310,6 +314,7 @@ export const services = [
     tag: 'Plant hire',
     img: '/img/eq-loader.png',
     hero: '/img/eq-volvo.webp',
+    cover: 'plant-6',
     icon: 'bi-gear-wide-connected',
     short: 'Wheel loaders, excavators, backhoes, compactors and skid steers — with operators.',
     overview:
@@ -322,12 +327,12 @@ export const services = [
 
 // ── PLANT HIRE FLEET ──
 export const equipment = [
-  { name: 'Komatsu WA380', type: 'Wheel Loader', weight: '≈ 18.5 t', spec: '≈ 3.0 m³ bucket', img: '/img/eq-wa380.jpg', cut: '/img/eq-loader.png' },
-  { name: 'Hyundai 450 LC-7', type: 'Crawler Excavator', weight: '≈ 45 t', spec: '≈ 2.2 m³ bucket', img: '/img/eq-excavator.png', contain: true },
+  { name: 'Komatsu WA380', type: 'Wheel Loader', weight: '≈ 18.5 t', spec: '≈ 3.0 m³ bucket', img: '/img/eq-wa380.jpg' },
+  { name: 'Hyundai 450 LC-7', type: 'Crawler Excavator', weight: '≈ 45 t', spec: '≈ 2.2 m³ bucket', img: '/img/eq-excavator-cut.png', contain: true },
   { name: 'Volvo EC360', type: 'Crawler Excavator', weight: '≈ 36 t class', spec: '2026 model', img: '/img/eq-volvo.webp' },
   { name: 'JCB 3DX', type: 'Backhoe Loader', weight: '≈ 7.5 t', spec: '≈ 4.7 m dig depth', img: '/img/eq-jcb.jpg' },
   { name: 'CASE 1107', type: 'Vibratory Compactor', weight: '≈ 11 t', spec: 'Single drum roller', img: '/img/eq-case.jpg' },
-  { name: 'CAT 247B', type: 'Skid Steer Loader', weight: '≈ 3.0 t', spec: '≈ 620 kg rated load', img: '/img/eq-cat.jpg', cut: '/img/eq-skidsteer.png' }
+  { name: 'CAT 247B', type: 'Skid Steer Loader', weight: '≈ 3.0 t', spec: '≈ 620 kg rated load', img: '/img/eq-cat.jpg' }
 ]
 
 export const hirePlans = [
@@ -340,7 +345,8 @@ export const group = [
   { name: 'MKBH Building Materials Trading LLC', note: 'Materials & contracting', icon: 'bi-buildings' },
   { name: 'Blue Coast Marine Contracting LLC', note: 'Marine & beach works', icon: 'bi-water' },
   { name: 'Old City Sand Washing LLC', note: 'Sand washing plant', icon: 'bi-droplet-half', self: true },
-  { name: 'Old City C&D Waste Recycling LLC', note: 'Construction & demolition recycling', icon: 'bi-recycle' }
+  { name: 'Old City C&D Waste Recycling LLC', note: 'Construction & demolition recycling', icon: 'bi-recycle' },
+  { name: 'Old City Trading L.L.C', note: 'Building & construction materials trading', icon: 'bi-shop' }
 ]
 
 export const faqs = [
@@ -353,8 +359,8 @@ export const faqs = [
   { cat: 'Ordering & Delivery', q: 'What are the truck restriction hours?', a: 'Heavy trucks cannot move in Dubai during 06:00–09:30, 12:00–15:00 and 17:00–20:00, so deliveries are planned around those windows.' },
   { cat: 'Ordering & Delivery', q: 'Can you price a full BOQ or tender?', a: 'Yes. Send your BOQ or material schedule and we will return a full priced quotation.' },
   { cat: 'Services', q: 'Do your hired machines come with operators?', a: 'Yes — each machine comes with a certified operator, third-party inspection and CPM insurance. Bare hire is available on request.' },
-  { cat: 'Company', q: 'Is Old City Sand Washing licensed?', a: 'Yes. Trade License No. 901825 (Registration No. 1784720), Ras Al Khor Industrial Area 1, Dubai. The license can be viewed on our License page.' },
-  { cat: 'Company', q: 'Which group is Old City part of?', a: 'Old City Sand Washing LLC is part of the same group as MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC and Old City C&D Waste Recycling LLC.' }
+  { cat: 'Company', q: 'Is Old City licensed?', a: 'Yes. Old City Trading L.L.C holds Dubai Commercial License No. 1667048 (Register No. 2952614) for building & construction materials trading, valid until 17/11/2027. The full license can be viewed and downloaded on our Trade License page.' },
+  { cat: 'Company', q: 'Which group is Old City part of?', a: 'Old City Sand Washing LLC is part of the same group as MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC, Old City C&D Waste Recycling LLC and Old City Trading L.L.C.' }
 ]
 
 export const findMaterial = (slug) => materials.find((m) => m.slug === slug)

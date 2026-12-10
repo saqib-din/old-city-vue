@@ -8,5 +8,6 @@ export default defineConfig({
       template: { transformAssetUrls: { includeAbsolute: false } }
     })
   ],
-  server: { port: 5173, open: true }
+  build: { target: 'es2022' },
+  server: { port: 5173, open: true, proxy: { '/api': 'http://localhost:8787' } }
 })

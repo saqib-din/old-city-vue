@@ -1,14 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Old City Sand Washing L.L.C | Sand, Gravel & Road Base Supplier in Dubai
-    </title>
+    <title>Old City Sand Washing L.L.C | Sand, Gravel & Road Base Supplier in Dubai</title>
     <meta
       name="description"
-      content="Old City Sand Washing L.L.C — sand, gravel, road base and aggregate supplier in Dubai with its own wash plant, crusher, tipper fleet and heavy equipment. Beach profiling, excavation and plant hire. License No: 901825."
+      content="Old City Sand Washing L.L.C — sand, gravel, road base and aggregate supplier in Dubai with its own wash plant, crusher, tipper fleet and heavy equipment. Beach profiling, excavation and plant hire."
     />
     <meta
       name="keywords"
@@ -16,20 +14,25 @@
     />
     <meta name="author" content="Old City Sand Washing L.L.C" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#07090d" />
+    <meta name="theme-color" content="#090b0f" />
     <script>
-      try {
-        var t = localStorage.getItem("oc-theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      // Theme + language before first paint: saved choice, otherwise the system preference / English.
+      (function () {
+        var d = document.documentElement;
+        try {
+          var t = localStorage.getItem("oc-theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          d.setAttribute("data-theme", t);
+          if (localStorage.getItem("oc-lang") === "ar") { d.lang = "ar"; d.dir = "rtl"; }
+        } catch (e) {}
+      })();
     </script>
-    <meta
-      property="og:title"
-      content="Old City Sand Washing L.L.C — Sand, Gravel & Road Base Supplier in Dubai"
-    />
+    <meta property="og:title" content="Old City Sand Washing L.L.C — Sand, Gravel & Road Base Supplier in Dubai" />
     <meta
       property="og:description"
-      content="Send it. Get a price. Sand, road base and aggregate delivered in 3, 20 and 45 m³ loads across Dubai, Jebel Ali and Sharjah."
+      content="Sand, road base and aggregate delivered in 3, 20 and 45 m³ loads across Dubai, Jebel Ali and Sharjah."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/logo.png" />
@@ -37,14 +40,15 @@
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <!-- non-blocking font + icon CSS (swapped in on load) -->
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Tajawal:wght@400;500;700;800&display=swap" />
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Tajawal:wght@400;500;700;800&display=swap" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    </noscript>
   </head>
   <body>
     <div id="app"></div>

@@ -1,0 +1,922 @@
+{
+  "meta": {
+    "siteName": "Old City Sand Washing L.L.C",
+    "tagline": "Sand, Gravel & Road Base Supplier in Dubai",
+    "description": "Old City Sand Washing L.L.C — sand, gravel, road base and aggregate supplier in Dubai with its own wash plant, crusher, tipper fleet and heavy equipment. Beach profiling, excavation and plant hire.",
+    "titles": {
+      "about": "About Us",
+      "products": "Materials",
+      "services": "Contracting Services",
+      "fleet": "Fleet & Equipment",
+      "quote": "Get a Quote",
+      "license": "Trade License",
+      "faq": "FAQ",
+      "contact": "Contact Us",
+      "notfound": "Page Not Found"
+    },
+    "productTitle": "{name} Supplier in Dubai",
+    "serviceTitle": "{name} in Dubai"
+  },
+  "brand": {
+    "logoAlt": "Old City Sand Washing logo",
+    "line1": "OLD CITY",
+    "line2": "SAND WASHING LLC",
+    "homeAria": "Old City Sand Washing — home page"
+  },
+  "nav": {
+    "home": "Home",
+    "materials": "Materials",
+    "services": "Services",
+    "fleet": "Fleet",
+    "company": "Company",
+    "contact": "Contact",
+    "aboutUs": "About us",
+    "aboutSub": "Our plant, fleet & group",
+    "license": "Trade license",
+    "licenseSub": "No. {no}",
+    "faq": "FAQ",
+    "faqSub": "Orders, delivery & materials",
+    "sandGroup": "Sand",
+    "aggGroup": "Road base & aggregate",
+    "promoKicker": "Truck calculator",
+    "promoTitle": "Send it. Get a price.",
+    "promoBtn": "Calculate",
+    "fleetEquipment": "Fleet & equipment",
+    "allMaterials": "All materials",
+    "allServices": "All services",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "yards": "Ras Al Khor, Dubai · Al Sajaa, Sharjah",
+    "theme": "Switch between dark and light mode",
+    "toDark": "Dark mode",
+    "toLight": "Light mode",
+    "language": "Language",
+    "chooseLanguage": "Choose language",
+    "appearance": "Appearance"
+  },
+  "common": {
+    "getPrice": "Get a Price",
+    "getAPrice": "Get a price",
+    "requestQuote": "Request a Quote",
+    "learnMore": "Learn more",
+    "getDirections": "Get directions",
+    "viewService": "View service",
+    "allServices": "All services",
+    "allMaterials": "All materials",
+    "allQuestions": "All questions",
+    "callUs": "Call us",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "weight": "Weight",
+    "spec": "Spec",
+    "sand": "Sand",
+    "aggregate": "Road base & aggregate",
+    "mostPopular": "Most popular",
+    "certifiedOperator": "Certified operator",
+    "thirdPartyInspected": "Third-party inspected",
+    "cpmInsured": "CPM insured",
+    "getHireRate": "Get hire rate",
+    "hire": "Hire",
+    "fastestReply": "Fastest reply",
+    "backToTop": "Back to top",
+    "chatWhatsapp": "Chat with us on WhatsApp",
+    "breadcrumb": "Breadcrumb",
+    "pauseVideo": "Pause background video",
+    "playVideo": "Play background video",
+    "scaleLabel": "{n} of 45 cubic metres",
+    "otherEmirate": "Other emirate",
+    "close": "Close"
+  },
+  "wa": {
+    "default": "Hello Old City Sand Washing LLC - I want a quote",
+    "quote": "Hello Old City Sand Washing LLC, I would like a price.\nMaterial: {mat}\nQuantity: {qty} m³ (≈ {tonnes} t)\nDelivery: {area}\nNeeded: {when}",
+    "product": "Hello Old City, I need a price for {name}.",
+    "service": "Hello Old City, I need {name}.",
+    "hireMachine": "Hello Old City, I want to hire the {name}.",
+    "hirePlan": "Hello Old City, I want {plan} equipment hire.",
+    "contact": "Hello Old City Sand Washing LLC\nName: {name}\nMobile: {phone}\nEmail: {email}\n\n{message}",
+    "priceSubject": "Price request - {name}",
+    "boqSubject": "BOQ pricing request"
+  },
+  "cta": {
+    "title": "Working on a tender or a BOQ?",
+    "text": "Send us your material schedule and we will price it in full — sand, road base, aggregate, haulage and machines from one supplier."
+  },
+  "calc": {
+    "material": "Material",
+    "quantity": "Quantity",
+    "deliverTo": "Deliver to",
+    "needed": "Needed",
+    "whens": [
+      "As soon as possible",
+      "Tomorrow",
+      "This week",
+      "Planning ahead"
+    ],
+    "plan": "Your load plan",
+    "tonnes": "{qty} m³ · ≈ {t} tonnes",
+    "totalLoads": "Total truck loads",
+    "send": "Send for a price",
+    "byEmail": "Request by email",
+    "note": "Weights are estimates (≈ {d} t/m³ loose). Minimum order 3 m³; road base from 20 m³. Final price confirmed by our team."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Sand · Gravel · Road Base · Excavation",
+      "title": "Sand, gravel & road base",
+      "accent": "supplier in Dubai.",
+      "lead": "Washed beach, black, red and silica sand, road base and crushed aggregate across Dubai and Sharjah — delivered on our own tipper fleet in {loads} loads.",
+      "loads": "3, 20 and 45 m³",
+      "explore": "Explore materials",
+      "p1": "Same-day pricing",
+      "p2": "Own plant & fleet"
+    },
+    "stats": {
+      "perDay": "Supplied per day",
+      "projects": "Projects delivered",
+      "marine": "Marine & beach projects",
+      "machines": "Machines in the fleet"
+    },
+    "materials": {
+      "eyebrow": "Our materials",
+      "title": "Every grade your site needs,",
+      "accent": "from one yard.",
+      "sub": "Washed and screened sand, quarry and recycled road base, crushed aggregate and decorative gravel.",
+      "tabSand": "Sand",
+      "tabAgg": "Road base & aggregate"
+    },
+    "why": {
+      "eyebrow": "Why Old City",
+      "title": "A supplier,",
+      "accent": "not a trader.",
+      "sub": "Because the plant, trucks and machines are ours, you get consistent material, honest pricing and deliveries that don’t depend on anyone else.",
+      "badge": "Group since",
+      "imgPlant": "Washing and screening plant in Ras Al Khor",
+      "imgLoader": "Wheel loader at the yard",
+      "imgStock": "Stockpiles of washed sand at the yard",
+      "points": [
+        {
+          "t": "Washed and screened in-house",
+          "d": "Sand is washed at our Ras Al Khor plant — not bought in and re-sold."
+        },
+        {
+          "t": "Crushed on site",
+          "d": "Road base and aggregate from our own crusher, including recycled base from C&D waste."
+        },
+        {
+          "t": "Delivered by our own trucks",
+          "d": "Pickups, 6-wheelers and 3-axle trailers — owned, operated and maintained in-house."
+        },
+        {
+          "t": "Certified operators",
+          "d": "For every loader, excavator and compactor we put on your site."
+        }
+      ],
+      "about": "About the company",
+      "fleet": "Our fleet"
+    },
+    "services": {
+      "eyebrow": "Contracting services",
+      "title": "More than material —",
+      "accent": "we put it in place."
+    },
+    "steps": {
+      "eyebrow": "How ordering works",
+      "title": "From enquiry to",
+      "accent": "delivery in four steps.",
+      "items": [
+        {
+          "t": "Send the details",
+          "d": "Material, quantity in m³ and delivery location — by WhatsApp, phone or the calculator."
+        },
+        {
+          "t": "Get a price",
+          "d": "We confirm price, stock and a delivery slot the same day."
+        },
+        {
+          "t": "We load & deliver",
+          "d": "Loaded at our yard and delivered on our own fleet, outside truck-ban hours."
+        },
+        {
+          "t": "Repeat supply",
+          "d": "Scheduled daily deliveries for ongoing projects — up to 2,700 m³ a day."
+        }
+      ]
+    },
+    "calc": {
+      "eyebrow": "Truck calculator",
+      "title": "How many trucks",
+      "accent": "do you need?",
+      "sub": "Choose a material and quantity — we work out the load plan and send it to our team."
+    },
+    "fleet": {
+      "eyebrow": "Transport fleet",
+      "title": "Three truck sizes,",
+      "accent": "all our own.",
+      "btn": "Fleet & equipment"
+    },
+    "equipment": {
+      "eyebrow": "Plant hire",
+      "title": "Heavy equipment,",
+      "accent": "with or without operator.",
+      "sub": "Daily, weekly and monthly hire · certified operators · third-party inspected · CPM insured.",
+      "btn": "Hire rates"
+    },
+    "banner": {
+      "eyebrow": "Selected project",
+      "title": "Beach nourishment at",
+      "accent": "Bluewaters Island",
+      "text": "Sand supply and profiling on the beach in front of Ain Dubai — one of more than 30 marine projects for five-star hotels, island resorts and events.",
+      "s1": "Marine projects",
+      "s2": "Beach Soccer World Cup",
+      "btn": "Beach profiling service",
+      "imgAlt": "Wheel loader on a Dubai beach project"
+    },
+    "yards": {
+      "eyebrow": "Yards & delivery",
+      "title": "Two yards serving",
+      "accent": "Dubai, Jebel Ali & Sharjah.",
+      "bans": "Dubai heavy-truck restricted hours",
+      "window": "Delivery window",
+      "restricted": "Restricted: {times}"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions before",
+      "accent": "you order?",
+      "sub": "Quick answers on grades, minimum orders, delivery and truck sizes.",
+      "helpTitle": "Still not sure?",
+      "helpText": "Send your drawing or BOQ — our team will tell you the right grade and quantity.",
+      "helpWa": "WhatsApp us"
+    }
+  },
+  "products": {
+    "hero": {
+      "eyebrow": "Materials",
+      "title": "Sand, gravel &",
+      "accent": "road base.",
+      "lead": "Ten grades from our own wash plant and crushers — supplied from 3 m³ up to 2,700 m³ a day across Dubai, Jebel Ali and Sharjah."
+    },
+    "facts": {
+      "perDay": "m³ per day",
+      "loads": "m³ loads",
+      "since": "Since 2015",
+      "supplier": "Supplier",
+      "notTrader": "not a trader"
+    },
+    "sand": {
+      "eyebrow": "01 · Sand",
+      "title": "Six grades of",
+      "accent": "sand.",
+      "sub": "Washed, screened, dune and silica sand for plaster, blocks, landscaping, play areas and filling."
+    },
+    "agg": {
+      "eyebrow": "02 · Road base & aggregate",
+      "title": "Built to",
+      "accent": "carry load.",
+      "sub": "Quarry and recycled road base, crushed aggregate in all standard sizes and decorative gravel."
+    },
+    "table": {
+      "eyebrow": "03 · Quick reference",
+      "title": "Material",
+      "accent": "overview.",
+      "material": "Material",
+      "aka": "Also known as",
+      "density": "Density (loose)",
+      "load": "Truck load (45 m³)",
+      "specs": "Specs"
+    },
+    "faq": {
+      "eyebrow": "04 · FAQ",
+      "title": "Material",
+      "accent": "questions."
+    }
+  },
+  "product": {
+    "theMaterial": "The material",
+    "specification": "Specification",
+    "applications": "Applications",
+    "delivery": "Delivery",
+    "questions": "Questions",
+    "perTruck": "≈ {t} t of {name}",
+    "minOrder": "Minimum order",
+    "priceNote": "Price depends on grade, quantity and delivery location. Send the details and get a price the same day.",
+    "related": "Related",
+    "other": "Other",
+    "otherAccent": "materials"
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "Contracting services",
+      "title": "We supply it —",
+      "accent": "and put it in place.",
+      "lead": "Beach nourishment, excavation, temporary roads and plant hire, run with our own machines, trucks and certified operators."
+    },
+    "ctaTitle": "Machines and material, one call."
+  },
+  "service": {
+    "overview": "Overview",
+    "whatWe": "What we",
+    "deliver": "deliver.",
+    "discuss": "Discuss my project",
+    "fleetEyebrow": "Rental fleet",
+    "fleetTitle": "Machines",
+    "fleetAccent": "available now.",
+    "hireEyebrow": "Hire periods",
+    "hireTitle": "Daily, weekly",
+    "hireAccent": "or monthly.",
+    "hireSub": "Every hire includes a certified operator, third-party inspection and CPM insurance. Bare hire on request.",
+    "uses": [
+      "Truck loading",
+      "Bulk excavation",
+      "Trenching",
+      "Compaction",
+      "Demolition support",
+      "Stockpile work",
+      "Confined sites",
+      "Landscaping"
+    ],
+    "howEyebrow": "How it works",
+    "howTitle": "From enquiry to",
+    "howAccent": "handover.",
+    "flow": [
+      "Enquiry",
+      "Site & scope check",
+      "Quotation",
+      "Confirmation",
+      "Mobilisation",
+      "Work on site",
+      "Handover"
+    ],
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Common",
+    "faqAccent": "questions.",
+    "more": "More",
+    "other": "Other",
+    "otherAccent": "services"
+  },
+  "fleet": {
+    "hero": {
+      "eyebrow": "Fleet & equipment",
+      "title": "Owned, operated and",
+      "accent": "maintained in-house.",
+      "lead": "Tipper trucks for every load size and a heavy-equipment fleet for excavation, loading, levelling and compaction."
+    },
+    "facts": {
+      "classes": "truck classes",
+      "rental": "rental machines",
+      "group": "machines in the group",
+      "shifts": "shifts"
+    },
+    "trucks": {
+      "eyebrow": "Transport fleet",
+      "title": "3, 20 or 45 m³",
+      "accent": "per load."
+    },
+    "eq": {
+      "eyebrow": "Heavy equipment",
+      "title": "Available bare",
+      "accent": "or with operator.",
+      "sub": "Daily, weekly and monthly rates · certified operators · third-party inspection · CPM insurance."
+    },
+    "table": {
+      "machine": "Machine",
+      "type": "Type",
+      "class": "Class",
+      "spec": "Spec"
+    },
+    "plans": {
+      "eyebrow": "Hire periods",
+      "title": "Pick your",
+      "accent": "term."
+    },
+    "ctaTitle": "Need a machine tomorrow morning?",
+    "ctaText": "Tell us the machine, the site and how long — we confirm availability and rate the same day."
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About us",
+      "title": "Built on our own",
+      "accent": "plant, trucks & machines.",
+      "lead": "Old City Sand Washing LLC supplies sand, gravel and road base across Dubai, Jebel Ali and Sharjah — as part of a group operating since 2015."
+    },
+    "stats": {
+      "est": "Group established",
+      "projects": "Projects delivered",
+      "marine": "Marine projects",
+      "machines": "Earthmoving machines",
+      "trucks": "C&D trucks received daily"
+    },
+    "who": {
+      "eyebrow": "Who we are",
+      "title": "A Dubai supplier that",
+      "accent": "owns the whole chain.",
+      "p1": "{name} runs a sand washing plant in Ras Al Khor Industrial Area 1, Dubai. Together with our group companies we operate crushers, a tipper fleet and heavy equipment — so material is produced, loaded and delivered by one team.",
+      "p2": "Every day we receive more than 100 trucks of construction & demolition waste and supply between 1,800 and 2,700 m³ of material — roughly 40 to 60 three-axle trailers.",
+      "license": "License {no}",
+      "reg": "Register No. {no}",
+      "yards": "Two yards",
+      "yardsSub": "Ras Al Khor · Al Sajaa",
+      "badge": "Supplied per day",
+      "imgPlant": "Crushing and screening plant",
+      "imgLoader": "Wheel loader at our yard"
+    },
+    "what": {
+      "eyebrow": "What we do",
+      "title": "Four lines of",
+      "accent": "work.",
+      "items": [
+        {
+          "t": "Material supply",
+          "d": "Ten grades of sand, road base and aggregate from our own wash plant and crushers."
+        },
+        {
+          "t": "Excavation & earthworks",
+          "d": "Excavation, back-filling, compaction and temporary roads with our own fleet."
+        },
+        {
+          "t": "Beach development",
+          "d": "Beach nourishment and profiling for hotels, island resorts and events."
+        },
+        {
+          "t": "Recycling",
+          "d": "Construction & demolition waste turned into recycled road base and aggregate."
+        }
+      ]
+    },
+    "mission": {
+      "eyebrow": "Mission",
+      "title": "Dependable material, delivered when the site needs it.",
+      "text": "To supply consistent, tested sand and aggregates at fair prices — using our own plant, fleet and operators so contractors can plan with confidence."
+    },
+    "vision": {
+      "eyebrow": "Vision",
+      "title": "Leading sustainable material supply in the UAE.",
+      "text": "To grow the recycling of construction waste into quality materials, reducing landfill and supporting a greener Dubai."
+    },
+    "journey": {
+      "eyebrow": "Our journey",
+      "title": "From one yard",
+      "accent": "to a group.",
+      "items": [
+        {
+          "y": "2015",
+          "t": "Group founded in Dubai",
+          "d": "Material supply and contracting begins from Ras Al Khor."
+        },
+        {
+          "y": "2021",
+          "t": "Old City Sand Washing",
+          "d": "Our own sand washing plant opens in Ras Al Khor Industrial Area 1."
+        },
+        {
+          "y": "Today",
+          "t": "50+ projects delivered",
+          "d": "Over 30 of them marine, with 1,800 – 2,700 m³ supplied every day."
+        }
+      ]
+    },
+    "group": {
+      "eyebrow": "Part of a group",
+      "title": "Five companies,",
+      "accent": "one team.",
+      "here": "You are here"
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Talk to",
+      "accent": "Old City.",
+      "lead": "Send the material, quantity in m³ and location — and get a price the same day."
+    },
+    "form": {
+      "title": "Send a message",
+      "sub": "We usually reply within the hour during working hours.",
+      "name": "Full name",
+      "namePh": "Your name",
+      "phone": "Mobile number",
+      "phonePh": "05X XXX XXXX",
+      "email": "Email address",
+      "emailPh": "name{'@'}company.com",
+      "message": "Material, quantity (m³), location, date",
+      "messagePh": "Material, quantity (m³), delivery location, date…",
+      "send": "Send message",
+      "note": "We reply by phone or email, usually within the hour during working hours.",
+      "orWhatsapp": "Prefer WhatsApp? Send it there instead.",
+      "sending": "Sending…",
+      "success": "Thank you — your message has been sent. We will contact you shortly.",
+      "failed": "Your message could not be sent. Please try again, or send it on WhatsApp.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address.",
+        "phone": "Enter a valid mobile number (9–15 digits).",
+        "message": "Tell us a little more (at least 5 characters)."
+      }
+    },
+    "steps": [
+      {
+        "t": "Request a quote",
+        "d": "Tell us the material and grade, quantity, delivery location and required date."
+      },
+      {
+        "t": "Visit our yards",
+        "d": "Ras Al Khor Industrial Area 1, Dubai and Al Sajaa Industrial Area, Sharjah."
+      },
+      {
+        "t": "Where we deliver",
+        "d": "Dubai, Jebel Ali and Sharjah — on our own fleet."
+      }
+    ],
+    "mapTitle": "Map of Ras Al Khor Industrial Area 1, Dubai",
+    "info": {
+      "hours": "Working hours",
+      "areas": "Delivery areas",
+      "bans": "Truck restricted hours",
+      "license": "License / Register"
+    },
+    "chatWa": "Chat on WhatsApp",
+    "callNow": "Call now",
+    "cards": {
+      "phone": "Call the yard",
+      "email": "Email us",
+      "address": "Head office & yard",
+      "hours": "Working hours"
+    }
+  },
+  "quote": {
+    "hero": {
+      "eyebrow": "Truck calculator",
+      "title": "Send it.",
+      "accent": "Get a price.",
+      "lead": "Choose the material and quantity in m³ — we work out the trucks and send your request straight to our team."
+    },
+    "boq": "Tender / BOQ",
+    "boqSub": "Email your BOQ for full pricing"
+  },
+  "faqPage": {
+    "hero": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked",
+      "accent": "questions.",
+      "lead": "Materials, minimum orders, delivery times, truck hours and equipment hire."
+    },
+    "search": "Search questions…",
+    "searchAria": "Search the FAQ",
+    "all": "All",
+    "cats": {
+      "Materials": "Materials",
+      "Ordering & Delivery": "Ordering & Delivery",
+      "Services": "Services",
+      "Company": "Company"
+    },
+    "empty": "No questions match your search.",
+    "emptyLink": "Contact us instead",
+    "ctaTitle": "Still have a question?",
+    "ctaText": "Call, WhatsApp or email us — Monday to Saturday, 08:00 to 18:00."
+  },
+  "license": {
+    "hero": {
+      "eyebrow": "Certified & registered",
+      "title": "Commercial",
+      "accent": "license.",
+      "lead": "The Dubai commercial license of {company} — License No. {no}, issued by the Dubai Department of Economy and Tourism."
+    },
+    "crumbAbout": "About",
+    "status": {
+      "valid": "Valid",
+      "expired": "Expired",
+      "validUntil": "Valid until {date}",
+      "expiredOn": "Expired on {date}",
+      "daysLeft": "{n} days remaining",
+      "verify": "Certified e-document issued without signature by the Department of Economy and Tourism, Dubai. Scan the QR code on the PDF to verify it."
+    },
+    "sections": {
+      "details": "License details",
+      "activities": "Licensed activities",
+      "members": "License members",
+      "address": "Address & contact",
+      "register": "Commercial register",
+      "receipt": "Payment receipt",
+      "document": "Original document"
+    },
+    "fields": {
+      "licenseNo": "License No.",
+      "companyName": "Company name",
+      "businessName": "Business name",
+      "category": "License category",
+      "legalType": "Legal type",
+      "issueDate": "Issue date",
+      "expiryDate": "Expiry date",
+      "mainLicenseNo": "Main license No.",
+      "registerNo": "Register No.",
+      "activity": "Activity",
+      "status": "Status",
+      "personNo": "Person No.",
+      "name": "Name",
+      "nationality": "Nationality",
+      "role": "Role",
+      "share": "Share",
+      "addressText": "Address",
+      "addressNote": "As printed on the license",
+      "parcelId": "Parcel ID",
+      "mobile": "Mobile No.",
+      "email": "Email",
+      "regDate": "Registration date",
+      "paidCapital": "Paid capital",
+      "shares": "No. of shares",
+      "currency": "Currency",
+      "receiptNo": "Receipt No.",
+      "receiptDate": "Receipt date",
+      "procedure": "Procedure",
+      "pvNo": "Payment voucher No.",
+      "paymentMode": "Payment mode",
+      "amount": "Amount in words",
+      "printed": "Print date"
+    },
+    "docIntro": "View, zoom, print-ready download and annotate the certified PDF issued by the Dubai Department of Economy and Tourism."
+  },
+  "viewer": {
+    "title": "Commercial license PDF",
+    "loading": "Loading document…",
+    "errorTitle": "The document could not be loaded",
+    "errorText": "Check your connection and try again, or open the PDF directly.",
+    "retry": "Try again",
+    "openDirect": "Open PDF",
+    "prev": "Previous page",
+    "next": "Next page",
+    "pageOf": "Page {page} of {total}",
+    "pageInput": "Page number",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Reset zoom to 100%",
+    "fit": "Fit to width",
+    "zoomLevel": "Zoom level",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "download": "Download",
+    "downloadOriginal": "Original PDF",
+    "downloadAnnotated": "Annotated copy",
+    "edit": "Edit",
+    "editMode": "Edit mode",
+    "toolSelect": "Select & move",
+    "toolText": "Add text",
+    "toolHighlight": "Highlight area",
+    "color": "Colour",
+    "colors": {
+      "red": "Red",
+      "blue": "Blue",
+      "green": "Green"
+    },
+    "size": "Text size",
+    "sizes": {
+      "s": "Small",
+      "m": "Medium",
+      "l": "Large"
+    },
+    "delete": "Delete selected",
+    "undo": "Undo",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editHint": "Click on the page to add text, or drag to highlight an area. Edits are saved as an annotated copy — the original license is never changed.",
+    "textPh": "Type here",
+    "saving": "Preparing your annotated copy…",
+    "saved": "Annotated copy downloaded. Use Download to get it again.",
+    "saveError": "The annotated copy could not be created. Please try again.",
+    "watermark": "ANNOTATED COPY — NOT AN OFFICIAL DOCUMENT",
+    "watermarkAr": "نسخة مع ملاحظات — ليست وثيقة رسمية",
+    "pageAlt": "Page {page} of the commercial license",
+    "annotated": "Includes your notes",
+    "toolbar": "Document toolbar",
+    "ofTotal": "of {total}"
+  },
+  "footer": {
+    "callYard": "Call the yard",
+    "waQuote": "WhatsApp a quote",
+    "visit": "Visit us",
+    "about": "Sand, gravel, road base and aggregate supplier in Dubai — with our own wash plant, crusher, tipper fleet and heavy equipment.",
+    "licensed": "Licensed · Commercial License {no}",
+    "materials": "Materials",
+    "company": "Company",
+    "contact": "Contact",
+    "fleet": "Fleet & equipment",
+    "aboutUs": "About us",
+    "license": "Trade license",
+    "faq": "FAQ",
+    "group": "Part of the group",
+    "rights": "© {year} {name}. All rights reserved.",
+    "licenseLine": "Commercial License {no} · Register No. {reg}",
+    "social": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "call": "Call",
+      "map": "Find us on Google Maps"
+    },
+    "quick": "Quick links",
+    "services": "Services",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "legalNav": "Legal",
+    "news": {
+      "title": "Get price updates and new materials by email",
+      "ph": "Your email address",
+      "btn": "Subscribe",
+      "note": "One email a month at most. Unsubscribe any time.",
+      "invalid": "Please enter a valid email address.",
+      "done": "Thank you — you are subscribed.",
+      "failed": "We could not subscribe you right now. Please try again later."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn’t exist or has moved.",
+    "home": "Back to home",
+    "materials": "View materials"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "updated": "Last updated: {date}",
+    "date": "10 December 2026",
+    "questions": "Questions about this page? Contact us:",
+    "privacy": {
+      "title": "Privacy policy",
+      "lead": "What we collect when you use this website, why, and how long we keep it.",
+      "sections": [
+        {
+          "h": "Who we are",
+          "p": "This website is operated by Old City Sand Washing L.L.C, Ras Al Khor Industrial Area 1, Dubai, United Arab Emirates. We are responsible for the personal data you send us through it."
+        },
+        {
+          "h": "What we collect",
+          "p": "Only what you choose to send: your name, mobile number, email address and message when you use the contact form, and your email address if you subscribe to updates. We do not create user accounts for visitors and we do not use advertising or tracking cookies."
+        },
+        {
+          "h": "Why we use it",
+          "p": "To answer your enquiry, prepare a quotation, arrange a delivery you asked for, and — only if you subscribed — to send occasional price and product updates."
+        },
+        {
+          "h": "Stored in your browser",
+          "p": "Your language and light/dark theme choice are saved in your own browser (local storage) so the site remembers them. They are not sent to us."
+        },
+        {
+          "h": "Third-party services",
+          "p": "The contact page shows an embedded Google Map, and WhatsApp links open WhatsApp. When you use them, Google or WhatsApp may process data under their own privacy policies."
+        },
+        {
+          "h": "How long we keep it",
+          "p": "Enquiries are kept for as long as needed to answer them and for our business records. Newsletter addresses are kept until you unsubscribe. You can ask us at any time to see, correct or delete the data we hold about you."
+        },
+        {
+          "h": "Security",
+          "p": "Data is stored on our own server with access limited to authorised staff."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "lead": "The conditions for using this website and the information on it.",
+      "sections": [
+        {
+          "h": "Information on this site",
+          "p": "Material descriptions, specifications, densities and truck capacities are given as a general guide. Actual values can vary by batch and source; ask us for test results where a project requires them."
+        },
+        {
+          "h": "Prices and orders",
+          "p": "Prices are not published on this website. A price, delivery date or availability is only binding once we have confirmed it to you in writing (by email, WhatsApp or a signed quotation)."
+        },
+        {
+          "h": "Delivery",
+          "p": "Delivery times depend on site access and on the truck movement restrictions set by the authorities. We will tell you about any expected delay as early as we can."
+        },
+        {
+          "h": "Images and content",
+          "p": "Photographs, text and logos on this website belong to Old City Sand Washing L.L.C unless stated otherwise and may not be reused without our permission."
+        },
+        {
+          "h": "External links",
+          "p": "Links to other websites, such as Google Maps or WhatsApp, are provided for convenience. We are not responsible for their content."
+        },
+        {
+          "h": "Applicable law",
+          "p": "These terms are governed by the laws of the Emirate of Dubai and the federal laws of the United Arab Emirates."
+        }
+      ]
+    }
+  },
+  "admin": {
+    "area": "Admin",
+    "signOut": "Sign out",
+    "editPdf": "Edit PDF",
+    "editData": "Edit data",
+    "view": "View",
+    "login": {
+      "title": "Admin sign-in",
+      "sub": "Sign in to manage licenses and their PDF files.",
+      "user": "User name",
+      "password": "Password",
+      "submit": "Sign in",
+      "required": "Enter your user name and password."
+    },
+    "errors": {
+      "network": "The server cannot be reached. Make sure it is running (npm run server)."
+    },
+    "list": {
+      "title": "Licenses",
+      "new": "Add new license",
+      "empty": "No licenses yet.",
+      "validTo": "valid to {date}",
+      "version": "Version {v}"
+    },
+    "source": {
+      "official": "Issued by authority",
+      "system": "Created in system"
+    },
+    "form": {
+      "newTitle": "Add new license",
+      "editTitle": "Edit license data",
+      "hint": "Saving regenerates the license PDF from the template; the previous PDF is kept as a version you can restore.",
+      "dateFormat": "Use the format dd/mm/yyyy.",
+      "latinOnly": "Use Latin characters — the PDF template font cannot print this text.",
+      "updated": "License updated and PDF regenerated.",
+      "created": "License created and PDF generated.",
+      "locked": "This license was issued by an authority. Its data mirrors that document and cannot be changed here.",
+      "update": "Update license",
+      "create": "Create license"
+    },
+    "fields": {
+      "licenseNo": "License No.",
+      "companyName": "Company name",
+      "tradeName": "Trade name",
+      "legalType": "Legal type",
+      "authority": "Issuing authority",
+      "activities": "Activities",
+      "issueDate": "Issue date (dd/mm/yyyy)",
+      "expiryDate": "Expiry date (dd/mm/yyyy)",
+      "owner": "Owner",
+      "manager": "Manager",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "notes": "Notes"
+    },
+    "detail": {
+      "title": "License",
+      "officialNote": "Issued by an authority: edited copies saved here are stamped “EDITED COPY — NOT AN OFFICIAL DOCUMENT”. The public license page always shows the original.",
+      "current": "Current file",
+      "versions": "Version history",
+      "noVersions": "No earlier versions yet.",
+      "version": "Version",
+      "savedAt": "Saved",
+      "by": "By",
+      "note": "Note",
+      "actions": "Actions",
+      "restore": "Restore",
+      "confirmRestore": "Restore version {v}? The current file is backed up first.",
+      "restored": "Version {v} restored.",
+      "audit": "Audit log",
+      "when": "When",
+      "action": "Action",
+      "preview": "Current PDF"
+    },
+    "actions": {
+      "seed": "Imported",
+      "login": "Signed in",
+      "create": "Created",
+      "update-data": "Data updated",
+      "edit-pdf": "PDF edited",
+      "restore": "Version restored"
+    },
+    "editor": {
+      "title": "PDF editor"
+    }
+  },
+  "editor": {
+    "toolbar": "PDF editor toolbar",
+    "redo": "Redo",
+    "reset": "Reset all",
+    "confirmReset": "Discard all changes on this PDF?",
+    "tools": "Tools",
+    "toolEdit": "Edit text",
+    "toolWhiteout": "Whiteout",
+    "preview": "Preview",
+    "bold": "Bold",
+    "addHint": "Click anywhere on the page and type.",
+    "changes": "Changes: {n}",
+    "editHint": "Click any text on the page to change it. Changed text is outlined in yellow.",
+    "whiteoutHint": "Drag over an area to cover it with white.",
+    "scanned": "This PDF is scanned; text cannot be edited directly. You can still add text and use the whiteout tool.",
+    "officialNote": "This is an authority-issued document. The saved copy is stamped “EDITED COPY — NOT AN OFFICIAL DOCUMENT” on every page.",
+    "loadError": "The PDF could not be opened. It may be damaged or password-protected.",
+    "previewTitle": "Preview before saving",
+    "previewSub": "Check the result. {n} change(s) will be written into the PDF.",
+    "back": "Back to editing",
+    "downloadPreview": "Download preview",
+    "confirmSave": "Confirm & save",
+    "buildError": "The edited PDF could not be created. Please try again.",
+    "saved": "PDF saved as version {v}. The previous file is kept in the version history.",
+    "saveError": "Saving failed.",
+    "leave": "You have unsaved changes. Leave the editor anyway?"
+  }
+}

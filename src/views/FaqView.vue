@@ -1,27 +1,29 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { faqs } from '../data/site'
+import { useContent } from '../data/content'
 import PageHero from '../components/PageHero.vue'
 import FaqList from '../components/FaqList.vue'
 import CtaBand from '../components/CtaBand.vue'
 
-const cats = ['All', ...new Set(faqs.map((f) => f.cat))]
+const c = useContent()
+const cats = computed(() => ['All', ...new Set(c.value.faqs.map((f) => f.cat))])
 const cat = ref('All')
 const q = ref('')
-const items = computed(() =>
-  faqs.filter((f) => (cat.value === 'All' || f.cat === cat.value) && (!q.value || (f.q + ' ' + f.a).toLowerCase().includes(q.value.toLowerCase())))
-)
+const items = computed(() => {
+  const s = q.value.trim().toLowerCase()
+  return c.value.faqs.filter((f) => (cat.value === 'All' || f.cat === cat.value) && (!s || (f.q + ' ' + f.a).toLowerCase().includes(s)))
+})
 </script>
 
 <template>
-  <PageHero img="/img/plant-6.jpg" eyebrow="FAQ" title="Frequently asked" accent="questions." lead="Materials, minimum orders, delivery times, truck hours and equipment hire." :crumbs="[{ label: 'FAQ' }]" />
+  <PageHero img="plant-2" pos="30% center" :eyebrow="$t('faqPage.hero.eyebrow')" :title="$t('faqPage.hero.title')" :accent="$t('faqPage.hero.accent')" :lead="$t('faqPage.hero.lead')" :crumbs="[{ label: $t('nav.faq') }]" />
   <section class="section">
     <div class="container">
-      <div class="search"><i class="bi bi-search"></i><input v-model="q" type="search" placeholder="Search questions…" aria-label="Search FAQ" /></div>
-      <div class="cat-tabs"><div class="tabs"><button v-for="c in cats" :key="c" :class="{ on: cat === c }" @click="cat = c">{{ c }}</button></div></div>
+      <div class="search"><i class="bi bi-search"></i><input v-model="q" type="search" :placeholder="$t('faqPage.search')" :aria-label="$t('faqPage.searchAria')" /></div>
+      <div class="cat-tabs"><div class="tabs"><button v-for="x in cats" :key="x" type="button" :class="{ on: cat === x }" :aria-pressed="cat === x" @click="cat = x">{{ x === 'All' ? $t('faqPage.all') : $t('faqPage.cats.' + x) }}</button></div></div>
       <FaqList v-if="items.length" :key="cat + q" :items="items" />
-      <p v-else class="empty">No questions match your search. <RouterLink to="/contact" class="accent">Contact us</RouterLink> instead.</p>
+      <p v-else class="empty">{{ $t('faqPage.empty') }} <RouterLink to="/contact" class="accent">{{ $t('faqPage.emptyLink') }}</RouterLink></p>
     </div>
   </section>
-  <CtaBand title="Still have" accent="a question?" text="Call, WhatsApp or email us — Monday to Saturday, 08:00 to 18:00." />
+  <CtaBand :title="$t('faqPage.ctaTitle')" :text="$t('faqPage.ctaText')" />
 </template>

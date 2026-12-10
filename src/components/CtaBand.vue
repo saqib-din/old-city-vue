@@ -1,11 +1,8 @@
 <script setup>
-import { site, waLink } from '../data/site'
-defineProps({
-  title: { type: String, default: 'Working on a tender' },
-  accent: { type: String, default: 'or a BOQ?' },
-  text: { type: String, default: 'Send us your material schedule and we will price it in full — sand, road base, aggregate, haulage and machines from one supplier.' },
-  pad: Boolean
-})
+import { useContent, useWa } from '../data/content'
+defineProps({ title: String, text: String, pad: Boolean })
+const c = useContent()
+const wa = useWa()
 </script>
 
 <template>
@@ -13,12 +10,12 @@ defineProps({
     <div class="container">
       <div class="cta" v-reveal>
         <div>
-          <h2>{{ title }} {{ accent }}</h2>
-          <p>{{ text }}</p>
+          <h2>{{ title || $t('cta.title') }}</h2>
+          <p>{{ text || $t('cta.text') }}</p>
         </div>
         <div class="btn-row">
-          <RouterLink to="/quote" class="btn btn-dark">Request a Quote <i class="bi bi-arrow-right"></i></RouterLink>
-          <a :href="waLink()" target="_blank" rel="noopener" class="btn btn-line-dark"><i class="bi bi-whatsapp"></i> {{ site.whatsappLabel }}</a>
+          <RouterLink to="/quote" class="btn btn-dark">{{ $t('common.requestQuote') }} <i class="bi bi-arrow-right"></i></RouterLink>
+          <a :href="wa()" target="_blank" rel="noopener" class="btn btn-line-dark"><i class="bi bi-whatsapp"></i> <span class="ltr">{{ c.site.whatsappLabel }}</span></a>
         </div>
       </div>
     </div>

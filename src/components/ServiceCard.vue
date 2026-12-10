@@ -19,7 +19,7 @@ defineProps({
       <div class="tile-more">
         <div>
           <p>{{ s.short }}</p>
-          <span class="link-arrow">View service <i class="bi bi-arrow-right"></i></span>
+          <span class="link-arrow">{{ $t('common.viewService') }} <i class="bi bi-arrow-right"></i></span>
         </div>
       </div>
       <div class="tile-bar"></div>
