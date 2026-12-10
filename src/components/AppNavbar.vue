@@ -1,184 +1,156 @@
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router'
-import { site, products, waLink } from '../data/site'
+import { site, materials, services, waLink } from '../data/site'
+import { toggleTheme } from '../theme'
+import BrandLogo from './BrandLogo.vue'
 
 const route = useRoute()
 const scrolled = ref(false)
-const progress = ref(0)
 const drawer = ref(false)
-const menuWrap = ref(null)
-const ind = ref({ w: 0, x: 0, o: 0 })
 
-const activeKey = computed(() => {
+const sands = materials.filter((m) => m.cat === 'sand')
+const aggs = materials.filter((m) => m.cat === 'aggregate')
+
+const active = computed(() => {
   const p = route.path
   if (p === '/') return 'home'
   if (p.startsWith('/products')) return 'products'
-  if (p === '/about' || p === '/license') return 'about'
-  if (p === '/faq') return 'faq'
+  if (p.startsWith('/services')) return 'services'
+  if (p === '/fleet') return 'fleet'
+  if (['/about', '/license', '/faq'].includes(p)) return 'about'
   if (p === '/contact') return 'contact'
   return ''
 })
 
-const dnav = [
-  { key: 'home', to: '/', icon: 'bi-house-door-fill', label: 'Home' },
-  { key: 'products', to: '/products', icon: 'bi-layers-fill', label: 'Products' },
-  { key: 'about', to: '/about', icon: 'bi-building-check', label: 'About Us' },
-  { key: 'license', to: '/license', icon: 'bi-patch-check-fill', label: 'Trade License' },
-  { key: 'faq', to: '/faq', icon: 'bi-question-circle-fill', label: 'FAQ' },
-  { key: 'contact', to: '/contact', icon: 'bi-chat-dots-fill', label: 'Contact' }
-]
-
-function move(el) {
-  el = el || (menuWrap.value && menuWrap.value.querySelector(`[data-key="${activeKey.value}"]`))
-  if (!el || !menuWrap.value || !menuWrap.value.offsetWidth) { ind.value = { ...ind.value, o: 0 }; return }
-  const a = el.getBoundingClientRect()
-  const b = menuWrap.value.getBoundingClientRect()
-  ind.value = { w: a.width, x: a.left - b.left, o: 1 }
-}
-function onScroll() {
-  const y = window.scrollY
-  const h = document.documentElement.scrollHeight - window.innerHeight
-  scrolled.value = y > 30
-  progress.value = h > 0 ? (y / h) * 100 : 0
-}
 function setDrawer(v) {
   drawer.value = v
   document.body.style.overflow = v ? 'hidden' : ''
 }
-function onKey(e) { if (e.key === 'Escape') setDrawer(false) }
-function onResize() { move(); if (window.innerWidth > 1080) setDrawer(false) }
-
-watch(() => route.fullPath, async () => { setDrawer(false); await nextTick(); move() })
+const onScroll = () => (scrolled.value = window.scrollY > 10)
+const onKey = (e) => e.key === 'Escape' && setDrawer(false)
+watch(() => route.fullPath, () => setDrawer(false))
 onMounted(() => {
-  onScroll(); nextTick(move)
+  onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onResize)
-  window.addEventListener('load', () => move())
   document.addEventListener('keydown', onKey)
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => move())
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onResize)
   document.removeEventListener('keydown', onKey)
   document.body.style.overflow = ''
 })
 </script>
 
 <template>
-  <div class="progress" :style="{ width: progress + '%' }"></div>
-
-  <header class="site-header" :class="{ scrolled }">
-    <div class="topstrip">
-      <div class="wrap">
-        <div class="ts-left">
-          <RouterLink to="/contact"><i class="bi bi-geo-alt-fill"></i> Ras Al Khor Industrial Area 1, Dubai</RouterLink>
-          <a :href="'mailto:' + site.email"><i class="bi bi-envelope-fill"></i> {{ site.email }}</a>
-        </div>
-        <div class="ts-right">
-          <span class="ts-badge"><i class="bi bi-patch-check-fill"></i> License No. {{ site.license }}</span>
-          <a :href="'tel:' + site.phones[1].href"><i class="bi bi-telephone-fill"></i> {{ site.phones[1].label }}</a>
-          <a :href="waLink()" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a>
-        </div>
+  <div class="topbar">
+    <div class="container">
+      <div class="tb-l">
+        <span><i class="bi bi-clock"></i> {{ site.hours }}</span>
+        <RouterLink to="/contact"><i class="bi bi-geo-alt"></i> Ras Al Khor, Dubai · Al Sajaa, Sharjah</RouterLink>
+      </div>
+      <div class="tb-r">
+        <a :href="'mailto:' + site.email" class="hide-lg"><i class="bi bi-envelope"></i> {{ site.email }}</a>
+        <a :href="'tel:' + site.phones[0].href"><i class="bi bi-telephone"></i> {{ site.phones[0].label }}</a>
+        <a :href="waLink()" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> {{ site.whatsappLabel }}</a>
       </div>
     </div>
+  </div>
 
-    <div class="nav-shell">
-      <div class="wrap">
-        <nav class="nav" aria-label="Main navigation">
-          <RouterLink to="/" class="brand" aria-label="Old City Sand Washing - Home">
-            <img src="/logo.png" alt="Old City Logo" @error="$event.target.style.display = 'none'" />
-            <span class="bt"><strong>OLD CITY</strong><small>SAND WASHING LLC</small></span>
-          </RouterLink>
+  <header class="header" :class="{ 'is-scrolled': scrolled }">
+    <div class="container header-inner">
+      <RouterLink to="/" aria-label="Old City Sand Washing — Home"><BrandLogo /></RouterLink>
 
-          <div class="menu-wrap" ref="menuWrap" @mouseleave="move()">
-            <ul class="menu">
-              <li>
-                <RouterLink to="/" data-key="home" :class="{ active: activeKey === 'home' }"
-                  @mouseenter="move($event.currentTarget)">Home</RouterLink>
-              </li>
-              <li>
-                <RouterLink to="/products" data-key="products" :class="{ active: activeKey === 'products' }"
-                  @mouseenter="move($event.currentTarget)">Products <i class="bi bi-chevron-down"></i></RouterLink>
-                <div class="dd">
-                  <div class="dd-in">
-                    <RouterLink v-for="p in products" :key="p.slug" class="dd-item" :to="'/products/' + p.slug">
-                      <span class="dd-ic"><i class="bi" :class="p.icon"></i></span>
-                      <span><b>{{ p.name }}</b><small>{{ p.bestFor }}</small></span>
-                    </RouterLink>
-                    <div class="dd-foot"><span>Need a custom order?</span>
-                      <RouterLink to="/quote">Get a quote <i class="bi bi-arrow-right"></i></RouterLink>
-                    </div>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <RouterLink to="/about" data-key="about" :class="{ active: activeKey === 'about' }"
-                  @mouseenter="move($event.currentTarget)">About <i class="bi bi-chevron-down"></i></RouterLink>
-                <div class="dd">
-                  <div class="dd-in sm">
-                    <RouterLink class="dd-item" to="/about"><span class="dd-ic"><i
-                          class="bi bi-building-check"></i></span><span><b>About Us</b><small>Our story &amp;
-                          mission</small></span></RouterLink>
-                    <RouterLink class="dd-item" to="/license"><span class="dd-ic"><i
-                          class="bi bi-patch-check-fill"></i></span><span><b>Trade License</b><small>No. {{ site.license
-                          }} · view &amp; download</small></span></RouterLink>
-                  </div>
-                </div>
-              </li>
-              <li>
-                <RouterLink to="/faq" data-key="faq" :class="{ active: activeKey === 'faq' }"
-                  @mouseenter="move($event.currentTarget)">FAQ</RouterLink>
-              </li>
-              <li>
-                <RouterLink to="/contact" data-key="contact" :class="{ active: activeKey === 'contact' }"
-                  @mouseenter="move($event.currentTarget)">Contact</RouterLink>
-              </li>
-            </ul>
-            <span class="menu-ind"
-              :style="{ width: ind.w + 'px', transform: `translateX(${ind.x}px)`, opacity: ind.o }"></span>
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-item"><RouterLink to="/" class="nav-link" :class="{ active: active === 'home' }">Home</RouterLink></div>
+        <div class="nav-item">
+          <RouterLink to="/products" class="nav-link" :class="{ active: active === 'products' }">Materials <i class="bi bi-chevron-down"></i></RouterLink>
+          <div class="dropdown">
+            <div class="dd-panel mega">
+              <div>
+                <h6>Sand</h6>
+                <RouterLink v-for="m in sands" :key="m.slug" :to="'/products/' + m.slug" class="dd-link">
+                  <img :src="m.img" alt="" loading="lazy" /><span><b>{{ m.name }}</b><small>{{ m.aka }}</small></span>
+                </RouterLink>
+              </div>
+              <div>
+                <h6>Road base &amp; aggregate</h6>
+                <RouterLink v-for="m in aggs" :key="m.slug" :to="'/products/' + m.slug" class="dd-link">
+                  <img :src="m.img" alt="" loading="lazy" /><span><b>{{ m.name }}</b><small>{{ m.aka }}</small></span>
+                </RouterLink>
+              </div>
+              <RouterLink to="/quote" class="mega-promo">
+                <img src="/img/plant-5.jpg" alt="" loading="lazy" />
+                <div><small>Truck calculator</small><b>Send it. Get a price.</b><span class="btn btn-primary btn-sm">Calculate <i class="bi bi-arrow-right"></i></span></div>
+              </RouterLink>
+            </div>
           </div>
-
-          <div class="nav-cta">
-            <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost btn-sm btn-phone"><i
-                class="bi bi-telephone-fill"></i> {{ site.phones[0].label }}</a>
-            <RouterLink to="/quote" class="btn btn-gold btn-sm">Get a Quote <i class="bi bi-arrow-right"></i>
-            </RouterLink>
-            <button class="burger" aria-label="Open menu" aria-controls="drawer"
-              @click="setDrawer(true)"><span></span><span></span><span></span></button>
+        </div>
+        <div class="nav-item">
+          <RouterLink to="/services" class="nav-link" :class="{ active: active === 'services' }">Services <i class="bi bi-chevron-down"></i></RouterLink>
+          <div class="dropdown">
+            <div class="dd-panel">
+              <RouterLink v-for="s in services" :key="s.slug" :to="'/services/' + s.slug" class="dd-link">
+                <span class="dd-ic"><i class="bi" :class="s.icon"></i></span><span><b>{{ s.name }}</b><small>{{ s.tag }}</small></span>
+              </RouterLink>
+            </div>
           </div>
-        </nav>
+        </div>
+        <div class="nav-item"><RouterLink to="/fleet" class="nav-link" :class="{ active: active === 'fleet' }">Fleet</RouterLink></div>
+        <div class="nav-item">
+          <RouterLink to="/about" class="nav-link" :class="{ active: active === 'about' }">Company <i class="bi bi-chevron-down"></i></RouterLink>
+          <div class="dropdown">
+            <div class="dd-panel">
+              <RouterLink to="/about" class="dd-link"><span class="dd-ic"><i class="bi bi-building"></i></span><span><b>About us</b><small>Our plant, fleet &amp; group</small></span></RouterLink>
+              <RouterLink to="/license" class="dd-link"><span class="dd-ic"><i class="bi bi-patch-check"></i></span><span><b>Trade license</b><small>No. {{ site.license }}</small></span></RouterLink>
+              <RouterLink to="/faq" class="dd-link"><span class="dd-ic"><i class="bi bi-question-circle"></i></span><span><b>FAQ</b><small>Orders, delivery &amp; materials</small></span></RouterLink>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><RouterLink to="/contact" class="nav-link" :class="{ active: active === 'contact' }">Contact</RouterLink></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-btn" type="button" aria-label="Switch dark / light mode" title="Dark / light mode" @click="toggleTheme">
+          <i class="bi bi-moon-stars-fill"></i><i class="bi bi-sun-fill"></i>
+        </button>
+        <RouterLink to="/quote" class="btn btn-primary btn-sm">Get a Price</RouterLink>
+        <button class="icon-btn burger" type="button" aria-label="Open menu" @click="setDrawer(true)"><i class="bi bi-list"></i></button>
       </div>
     </div>
   </header>
 
-  <!-- mobile drawer -->
   <div class="drawer-ov" :class="{ show: drawer }" @click="setDrawer(false)"></div>
-  <aside id="drawer" class="drawer" :class="{ open: drawer }" :aria-hidden="!drawer" aria-label="Mobile menu">
+  <aside class="drawer" :class="{ open: drawer }" :aria-hidden="!drawer" aria-label="Menu">
     <div class="dr-head">
-      <RouterLink to="/" class="brand"><img src="/logo.png" alt="Old City Logo"
-          @error="$event.target.style.display = 'none'" /><span class="bt"><strong>OLD CITY</strong><small>SAND WASHING
-            LLC</small></span></RouterLink>
-      <button class="dr-close" aria-label="Close menu" @click="setDrawer(false)"><i class="bi bi-x-lg"></i></button>
+      <BrandLogo />
+      <button class="icon-btn" type="button" aria-label="Close menu" @click="setDrawer(false)"><i class="bi bi-x-lg"></i></button>
     </div>
-    <nav class="dr-nav">
-      <template v-for="n in dnav" :key="n.key">
-        <RouterLink :to="n.to"
-          :class="{ active: route.path === n.to || (n.to === '/products' && route.path.startsWith('/products')) }"><i
-            class="bi" :class="n.icon"></i> {{ n.label }}</RouterLink>
-        <div v-if="n.key === 'products'" class="dr-sub">
-          <RouterLink v-for="p in products" :key="p.slug" :to="'/products/' + p.slug">{{ p.name }}</RouterLink>
+    <div class="dr-body">
+      <RouterLink to="/" :class="{ active: active === 'home' }"><i class="bi bi-house"></i> Home</RouterLink>
+      <details class="dr-group">
+        <summary><i class="bi bi-layers"></i> Materials <i class="bi bi-chevron-down"></i></summary>
+        <div class="dr-sub">
+          <RouterLink to="/products">All materials</RouterLink>
+          <RouterLink v-for="m in materials" :key="m.slug" :to="'/products/' + m.slug">{{ m.name }}</RouterLink>
         </div>
-      </template>
-    </nav>
+      </details>
+      <details class="dr-group">
+        <summary><i class="bi bi-cone-striped"></i> Services <i class="bi bi-chevron-down"></i></summary>
+        <div class="dr-sub">
+          <RouterLink to="/services">All services</RouterLink>
+          <RouterLink v-for="s in services" :key="s.slug" :to="'/services/' + s.slug">{{ s.name }}</RouterLink>
+        </div>
+      </details>
+      <RouterLink to="/fleet" :class="{ active: active === 'fleet' }"><i class="bi bi-truck"></i> Fleet &amp; equipment</RouterLink>
+      <RouterLink to="/about"><i class="bi bi-building"></i> About us</RouterLink>
+      <RouterLink to="/license"><i class="bi bi-patch-check"></i> Trade license</RouterLink>
+      <RouterLink to="/faq"><i class="bi bi-question-circle"></i> FAQ</RouterLink>
+      <RouterLink to="/contact" :class="{ active: active === 'contact' }"><i class="bi bi-chat-dots"></i> Contact</RouterLink>
+    </div>
     <div class="dr-foot">
-      <RouterLink to="/quote" class="btn btn-gold">Get a Free Quote <i class="bi bi-arrow-right"></i></RouterLink>
-      <a :href="waLink()" target="_blank" rel="noopener" class="btn btn-ghost"><i class="bi bi-whatsapp"></i> WhatsApp
-        Us</a>
-      <a :href="'tel:' + site.phones[0].href" class="btn btn-ghost"><i class="bi bi-telephone-fill"></i> {{
-        site.phones[0].label }}</a>
-      <small>License No. {{ site.license }} · Ras Al Khor, Dubai</small>
+      <RouterLink to="/quote" class="btn btn-primary">Get a Price</RouterLink>
+      <a :href="'tel:' + site.phones[0].href" class="btn btn-outline"><i class="bi bi-telephone"></i> {{ site.phones[0].label }}</a>
     </div>
   </aside>
 </template>

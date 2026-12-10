@@ -1,8 +1,8 @@
-PUT YOUR FILES IN THIS /public FOLDER (exact names):
+PUBLIC FILES
 
-  logo.png                 -> your company logo
-  license.pdf              -> rename "All pages.pdf" to license.pdf
-  media/hero.mp4           -> rename "Kobelco Fleet with Jackhammers _ Construction Equipment UAE.mp4" to hero.mp4
-  media/facility.jpg       -> rename "liebherr-mobile-material-handling-machine-lh-30_w1280.jpg" to facility.jpg
+  logo.png             -> Old City logo (used for og:image / apple-touch-icon)
+  license.pdf          -> trade license (shown on /license) — add it if missing
+  img/                 -> all site photos (materials, services, fleet, equipment, group logos)
+  img/logo-mark.png    -> cropped logo mark used in the navbar / footer
 
-The site still works without them (logo hides itself, video area shows a dark background).
+Content lives in src/data/site.js (materials, services, fleet, equipment, FAQ, contacts).

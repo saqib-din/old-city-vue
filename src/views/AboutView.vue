@@ -1,84 +1,113 @@
 <script setup>
-import { site } from '../data/site'
+import { site, group, yards } from '../data/site'
 import PageHero from '../components/PageHero.vue'
 import SectionHead from '../components/SectionHead.vue'
 import CtaBand from '../components/CtaBand.vue'
 
-const values = [
-  { icon: 'bi-recycle', t: 'Sustainability', d: 'We turn construction waste into usable materials, reducing landfill and supporting a greener Dubai.' },
-  { icon: 'bi-award-fill', t: 'Quality', d: 'Every product is processed for strength, durability and consistency to meet the highest material standards.' },
-  { icon: 'bi-clock-history', t: 'Reliability', d: 'Timely, dependable delivery with a modern fleet keeps your projects moving on schedule.' },
-  { icon: 'bi-shield-check', t: 'Compliance', d: `Licensed and registered — Trade License ${site.license}, Registration ${site.reg}.` }
+const what = [
+  { icon: 'bi-layers', t: 'Material supply', d: 'Ten grades of sand, road base and aggregate from our own wash plant and crushers.', to: '/products' },
+  { icon: 'bi-cone-striped', t: 'Excavation & earthworks', d: 'Excavation, back-filling, compaction and temporary roads with our own fleet.', to: '/services/excavation' },
+  { icon: 'bi-water', t: 'Beach development', d: 'Beach nourishment and profiling for hotels, island resorts and events.', to: '/services/beach-profiling' },
+  { icon: 'bi-recycle', t: 'Recycling', d: 'Construction & demolition waste turned into recycled road base and aggregate.', to: '/products/recycled-road-base' }
 ]
-const steps = [
-  { n: '01', t: 'Collect & Sort', d: 'Construction waste is collected and sorted for processing.' },
-  { n: '02', t: 'Wash & Grade', d: 'Material is washed, screened and graded into sands and aggregates.' },
-  { n: '03', t: 'Deliver', d: 'Quality-checked product is loaded and delivered across the UAE.' }
+const timeline = [
+  { y: '2015', t: 'Group founded in Dubai', d: 'Material supply and contracting begins from Ras Al Khor.' },
+  { y: '2021', t: 'Old City Sand Washing', d: 'Our own sand washing plant opens in Ras Al Khor Industrial Area 1.' },
+  { y: 'Today', t: '50+ projects delivered', d: 'Over 30 of them marine, with 1,800 – 2,700 m³ supplied every day.' }
 ]
 </script>
 
 <template>
-  <PageHero eyebrow="About Us" title="A Dubai Recycling Company" accent="Built on Reliability" lead="Since 2021 we have been converting construction waste into high-quality sands and aggregates for projects across the UAE." :crumbs="[{ label: 'About Us' }]" />
+  <PageHero img="/img/plant-2.jpg" eyebrow="About us" title="Built on our own" accent="plant, trucks & machines." lead="Old City Sand Washing LLC supplies sand, gravel and road base across Dubai, Jebel Ali and Sharjah — as part of a group operating since 2015." :crumbs="[{ label: 'About' }]" />
 
-  <section style="padding-top:30px">
-    <div class="wrap split">
-      <div class="media" v-reveal><img src="/media/facility.jpg" alt="Old City Sand Washing Facility" loading="lazy" /></div>
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="stats-band" v-reveal>
+        <div class="stat"><b><span v-count:plain="2015"></span></b><small>Group established</small></div>
+        <div class="stat"><b><span v-count="50"></span><em>+</em></b><small>Projects delivered</small></div>
+        <div class="stat"><b><span v-count="30"></span><em>+</em></b><small>Marine projects</small></div>
+        <div class="stat"><b><span v-count="15"></span><em>+</em></b><small>Earthmoving machines</small></div>
+        <div class="stat"><b><span v-count="100"></span><em>+</em></b><small>C&amp;D trucks received daily</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="media-frame" v-reveal>
+        <img src="/img/plant-4.jpg" alt="Crushing and screening plant" loading="lazy" />
+        <img class="media-inset" src="/img/plant-6.jpg" alt="Wheel loader at our yard" loading="lazy" />
+        <div class="media-badge"><b>2,700 m³</b><small>Supplied per day</small></div>
+      </div>
       <div>
-        <div class="eyebrow" v-reveal>Our Story</div>
-        <h2 class="h2" v-reveal="1">Transforming Waste Into <span class="grad">Quality Materials</span></h2>
-        <p class="muted" style="margin-bottom:16px" v-reveal="2"><b style="color:#fff">OLD CITY SAND WASHING LLC</b> is a leading recycling and construction materials company based in Dubai, Ras Al Khor Industrial Area 1. Founded in {{ site.founded }}, we specialise in converting construction waste into black, white and red sands, road base and aggregates.</p>
-        <p class="muted" style="margin-bottom:24px" v-reveal="2">We are committed to sustainability, timely delivery and the highest material standards across the UAE.</p>
-        <div class="grid g2" style="gap:14px" v-reveal="3">
-          <div class="pill"><i class="bi bi-building-check"></i><div><b>Est. {{ site.founded }}</b><small>Ras Al Khor Ind. Area 1</small></div></div>
-          <div class="pill"><i class="bi bi-patch-check"></i><div><b>License {{ site.license }}</b><small>Reg No: {{ site.reg }}</small></div></div>
+        <SectionHead eyebrow="Who we are" title="A Dubai supplier that" accent="owns the whole chain." />
+        <p style="margin-bottom:16px" v-reveal><b style="color:var(--heading)">Old City Sand Washing LLC</b> runs a sand washing plant in Ras Al Khor Industrial Area 1, Dubai. Together with our group companies we operate crushers, a tipper fleet and heavy equipment — so material is produced, loaded and delivered by one team.</p>
+        <p style="margin-bottom:26px" v-reveal>Every day we receive more than 100 trucks of construction &amp; demolition waste and supply between 1,800 and 2,700 m³ of material — roughly 40 to 60 three-axle trailers.</p>
+        <div class="grid g2" style="gap:14px" v-reveal>
+          <div class="card" style="padding:18px"><b style="color:var(--heading)">License {{ site.license }}</b><p>Reg No {{ site.reg }}</p></div>
+          <div class="card" style="padding:18px"><b style="color:var(--heading)">Two yards</b><p>Ras Al Khor · Al Sajaa</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:20px">
-    <div class="wrap grid g2">
-      <div class="card" v-reveal>
-        <div class="icon"><i class="bi bi-bullseye"></i></div>
-        <h3>Our Mission</h3>
-        <p>To lead the region in sustainable construction material recycling by delivering premium, eco-friendly sand products to support Dubai’s greener future.</p>
-      </div>
-      <div class="card" v-reveal="1">
-        <div class="icon"><i class="bi bi-eye-fill"></i></div>
-        <h3>Our Promise</h3>
-        <p>Consistent quality, honest communication and on-time delivery — so every builder who works with us can rely on their supply.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <SectionHead eyebrow="What We Stand For" title="Our" accent="Core Values" />
+  <section class="section alt">
+    <div class="container">
+      <SectionHead center eyebrow="What we do" title="Four lines of" accent="work." />
       <div class="grid g4">
-        <div v-for="(v, i) in values" :key="v.t" class="card" v-reveal="i"><div class="icon"><i class="bi" :class="v.icon"></i></div><h3>{{ v.t }}</h3><p>{{ v.d }}</p></div>
+        <RouterLink v-for="(w, i) in what" :key="w.t" :to="w.to" class="card" v-reveal="i">
+          <span class="icon-box"><i class="bi" :class="w.icon"></i></span><h3>{{ w.t }}</h3><p>{{ w.d }}</p>
+          <span class="link-arrow" style="margin-top:14px">Learn more <i class="bi bi-arrow-right"></i></span>
+        </RouterLink>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <SectionHead eyebrow="How We Work" title="From Waste to" accent="Delivered Material" />
-      <div class="grid g3">
-        <div v-for="(s, i) in steps" :key="s.n" class="card step" v-reveal="i"><div class="num">{{ s.n }}</div><h3>{{ s.t }}</h3><p>{{ s.d }}</p></div>
+  <section class="section">
+    <div class="container grid g2">
+      <div class="card" style="padding:36px" v-reveal>
+        <div class="eyebrow">Mission</div>
+        <h3 style="font-size:1.4rem;margin-bottom:10px">Dependable material, delivered when the site needs it.</h3>
+        <p>To supply consistent, tested sand and aggregates at fair prices — using our own plant, fleet and operators so contractors can plan with confidence.</p>
+      </div>
+      <div class="card" style="padding:36px" v-reveal="1">
+        <div class="eyebrow">Vision</div>
+        <h3 style="font-size:1.4rem;margin-bottom:10px">Leading sustainable material supply in the UAE.</h3>
+        <p>To grow the recycling of construction waste into quality materials, reducing landfill and supporting a greener Dubai.</p>
       </div>
     </div>
   </section>
 
-  <section style="padding:70px 0">
-    <div class="wrap"><div class="card flat" style="padding:50px 30px">
+  <section class="section alt">
+    <div class="container">
+      <SectionHead center eyebrow="Our journey" title="From one yard" accent="to a group." />
+      <div class="tl">
+        <div v-for="(t, i) in timeline" :key="t.y" class="tl-i" v-reveal="i"><b>{{ t.y }}</b><h3>{{ t.t }}</h3><p>{{ t.d }}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead center eyebrow="Part of a group" title="Four companies," accent="one team." />
       <div class="grid g4">
-        <div class="metric" v-reveal><div class="stat-num grad">{{ site.founded }}</div><p>Year Founded</p></div>
-        <div class="metric" v-reveal="1"><div class="stat-num grad">6</div><p>Core Materials &amp; Services</p></div>
-        <div class="metric" v-reveal="2"><div class="stat-num grad">UAE</div><p>Wide Delivery Coverage</p></div>
-        <div class="metric" v-reveal="3"><div class="stat-num grad">{{ site.license }}</div><p>Trade License No.</p></div>
+        <div v-for="(g, i) in group" :key="g.name" class="card grp-i" :class="{ self: g.self }" v-reveal="i">
+          <span class="icon-box"><i class="bi" :class="g.icon"></i></span>
+          <b>{{ g.name }}</b><small>{{ g.note }}</small>
+          <div v-if="g.self"><span class="self-tag">You are here</span></div>
+        </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <CtaBand title="Let’s Supply Your" accent="Next Project." />
+  <section class="section tight">
+    <div class="container grid g2">
+      <a v-for="(y, i) in yards" :key="y.name" :href="y.map" target="_blank" rel="noopener" class="card yard" v-reveal="i">
+        <span class="icon-box"><i class="bi" :class="y.icon"></i></span>
+        <div><small>{{ y.tag }}</small><h3>{{ y.name }}</h3><p>{{ y.address }}</p><span class="link-arrow">Get directions <i class="bi bi-arrow-up-right"></i></span></div>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand />
 </template>

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import { products, site } from '../data/site'
+import { materials, trucks, site, waLink } from '../data/site'
 import PageHero from '../components/PageHero.vue'
 import ProductCard from '../components/ProductCard.vue'
 import QuoteTool from '../components/QuoteTool.vue'
@@ -10,77 +10,90 @@ import CtaBand from '../components/CtaBand.vue'
 import NotFoundView from './NotFoundView.vue'
 
 const route = useRoute()
-const p = computed(() => products.find((x) => x.slug === route.params.slug))
-const others = computed(() => products.filter((x) => x.slug !== route.params.slug && !x.service).slice(0, 3))
+const p = computed(() => materials.find((x) => x.slug === route.params.slug))
+const others = computed(() => materials.filter((x) => x.slug !== route.params.slug && x.cat === p.value?.cat).slice(0, 3))
+const heroImg = computed(() => p.value?.hero || (p.value?.cat === 'sand' ? '/img/plant-5.jpg' : '/img/plant-4.jpg'))
 
 watchEffect(() => {
-  if (p.value) document.title = `${p.value.title} | Old City Sand Washing L.L.C`
+  if (p.value) document.title = `${p.value.name} Supplier in Dubai | ${site.name}`
 })
 </script>
 
 <template>
   <NotFoundView v-if="!p" />
   <template v-else>
-    <PageHero :eyebrow="p.service ? 'Our Service' : 'Recycled Material'" :title="p.title" :lead="p.short" :crumbs="[{ label: 'Products', to: '/products' }, { label: p.name }]" />
+    <PageHero :img="heroImg" :eyebrow="p.cat === 'sand' ? 'Sand' : 'Road base & aggregate'" :title="p.name" :lead="p.short" :crumbs="[{ label: 'Materials', to: '/products' }, { label: p.name }]">
+      <div class="btn-row">
+        <a :href="waLink(`Hello Old City, I need a price for ${p.name}.`)" target="_blank" rel="noopener" class="btn btn-primary"><i class="bi bi-whatsapp"></i> Get a price</a>
+        <a :href="'tel:' + site.phones[0].href" class="btn btn-glass"><i class="bi bi-telephone"></i> {{ site.phones[0].label }}</a>
+      </div>
+    </PageHero>
 
-    <section style="padding-top:20px">
-      <div class="wrap pd">
+    <section class="section">
+      <div class="container detail">
         <div>
-          <div class="swatch xl block" :class="p.swatch" v-reveal><i class="bi" :class="p.icon"></i></div>
-
           <div class="block" v-reveal>
-            <h2>Overview</h2>
-            <p>{{ p.overview }}</p>
+            <div class="intro-row">
+              <div class="sp-sample"><img :src="p.img" :alt="p.name" /></div>
+              <div>
+                <div class="eyebrow">{{ p.aka }}</div>
+                <h2 style="font-size:1.6rem;margin-bottom:12px">The material</h2>
+                <p>{{ p.overview }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="p.grades" class="block grid g2">
+            <div v-for="(g, i) in p.grades" :key="g.t" class="card grade" v-reveal="i"><b>{{ g.t }}</b><p>{{ g.d }}</p></div>
           </div>
 
           <div class="block" v-reveal>
-            <h2>{{ p.service ? 'What We Offer' : 'Typical Applications' }}</h2>
-            <ul class="list" style="margin-bottom:0"><li v-for="u in p.uses" :key="u"><i class="bi bi-check-circle-fill"></i> {{ u }}</li></ul>
+            <h2><em>01</em> Specification</h2>
+            <div class="spec"><div v-for="s in p.spec" :key="s.k"><span>{{ s.k }}</span><b>{{ s.v }}</b></div></div>
           </div>
 
-          <div class="block">
-            <h2 v-reveal>Key Benefits</h2>
-            <div class="grid g3">
-              <div v-for="(b, i) in p.benefits" :key="b.t" class="card" style="padding:26px" v-reveal="i">
-                <div class="icon" style="width:48px;height:48px;font-size:1.25rem;margin-bottom:16px"><i class="bi" :class="b.icon"></i></div>
-                <h3 style="font-size:1.05rem">{{ b.t }}</h3><p>{{ b.d }}</p>
+          <div class="block" v-reveal>
+            <h2><em>02</em> Applications</h2>
+            <div class="chips"><span v-for="u in p.uses" :key="u"><i class="bi bi-check2"></i> {{ u }}</span></div>
+          </div>
+
+          <div class="block" v-reveal>
+            <h2><em>03</em> Delivery</h2>
+            <div class="mini-fleet">
+              <div v-for="t in trucks" :key="t.key" class="mf">
+                <img :src="t.img" :alt="t.name" loading="lazy" />
+                <div><b>{{ t.name }} · {{ t.m3 }} m³</b><small>≈ {{ Math.round(t.m3 * p.density) }} t of {{ p.name.toLowerCase() }}</small></div>
               </div>
             </div>
           </div>
 
           <div class="block" style="margin-bottom:0">
-            <h2 v-reveal>Common Questions</h2>
+            <h2 v-reveal><em>04</em> Questions</h2>
             <FaqList :items="p.faqs" />
           </div>
         </div>
 
-        <aside class="pd-side">
-          <div class="card flat" v-reveal>
-            <h3 style="margin-bottom:14px">Quick Facts</h3>
-            <ul class="facts">
-              <li><span>Product</span><b>{{ p.name }}</b></li>
-              <li><span>Best for</span><b>{{ p.bestFor }}</b></li>
-              <li><span>Source</span><b>Recycled construction material</b></li>
-              <li><span>Supply</span><b>UAE-wide delivery</b></li>
-              <li><span>Yard</span><b>Ras Al Khor, Dubai</b></li>
-              <li><span>License</span><b>{{ site.license }}</b></li>
-            </ul>
+        <aside class="detail-side">
+          <div class="card price-card">
+            <small>Minimum order</small>
+            <h3>{{ p.slug === 'road-base' ? '20 m³' : '3 m³' }}</h3>
+            <p>Price depends on grade, quantity and delivery location. Send the details and get a price the same day.</p>
           </div>
-          <div>
-            <h3 style="margin-bottom:14px" v-reveal>Request a Quote</h3>
-            <QuoteTool :material="p.name" compact />
-          </div>
+          <QuoteTool :material="p.slug" compact />
         </aside>
       </div>
     </section>
 
-    <section style="padding-top:0">
-      <div class="wrap">
-        <div class="sec-head" style="margin-bottom:40px"><h2 v-reveal>Explore Other <span class="grad">Materials</span></h2></div>
-        <div class="grid g3"><ProductCard v-for="(o, i) in others" :key="o.slug" :p="o" :delay="i" /></div>
+    <section class="section alt">
+      <div class="container">
+        <div class="sec-row">
+          <div class="sec-head"><div class="eyebrow">Related</div><h2>Other <span class="accent">materials</span></h2></div>
+          <RouterLink to="/products" class="btn btn-outline">All materials</RouterLink>
+        </div>
+        <div class="mat-grid"><ProductCard v-for="(o, i) in others" :key="o.slug" :p="o" :delay="i" /></div>
       </div>
     </section>
 
-    <CtaBand />
+    <CtaBand pad />
   </template>
 </template>
