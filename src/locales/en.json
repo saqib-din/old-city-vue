@@ -1,8 +1,8 @@
 {
   "meta": {
-    "siteName": "Old City Sand Washing L.L.C",
+    "siteName": "Old City Trading L.L.C",
     "tagline": "Sand, Gravel & Road Base Supplier in Dubai",
-    "description": "Old City Sand Washing L.L.C — sand, gravel, road base and aggregate supplier in Dubai with its own wash plant, crusher, tipper fleet and heavy equipment. Beach profiling, excavation and plant hire.",
+    "description": "Old City Trading L.L.C — sand, gravel, road base and aggregate supplier in Dubai with its own wash plant, crusher, tipper fleet and heavy equipment. Beach profiling, excavation and plant hire.",
     "titles": {
       "about": "About Us",
       "products": "Materials",
@@ -18,10 +18,10 @@
     "serviceTitle": "{name} in Dubai"
   },
   "brand": {
-    "logoAlt": "Old City Sand Washing logo",
+    "logoAlt": "Old City Trading logo",
     "line1": "OLD CITY",
     "line2": "TRADING LLC",
-    "homeAria": "Old City Sand Washing — home page"
+    "homeAria": "Old City Trading — home page"
   },
   "nav": {
     "home": "Home",
@@ -90,13 +90,13 @@
     "close": "Close"
   },
   "wa": {
-    "default": "Hello Old City Sand Washing LLC - I want a quote",
-    "quote": "Hello Old City Sand Washing LLC, I would like a price.\nMaterial: {mat}\nQuantity: {qty} m³ (≈ {tonnes} t)\nDelivery: {area}\nNeeded: {when}",
+    "default": "Hello Old City Trading LLC - I want a quote",
+    "quote": "Hello Old City Trading LLC, I would like a price.\nMaterial: {mat}\nQuantity: {qty} m³ (≈ {tonnes} t)\nDelivery: {area}\nNeeded: {when}",
     "product": "Hello Old City, I need a price for {name}.",
     "service": "Hello Old City, I need {name}.",
     "hireMachine": "Hello Old City, I want to hire the {name}.",
     "hirePlan": "Hello Old City, I want {plan} equipment hire.",
-    "contact": "Hello Old City Sand Washing LLC\nName: {name}\nMobile: {phone}\nEmail: {email}\n\n{message}",
+    "contact": "Hello Old City Trading LLC\nName: {name}\nMobile: {phone}\nEmail: {email}\n\n{message}",
     "priceSubject": "Price request - {name}",
     "boqSubject": "BOQ pricing request",
     "review": "Hello Old City, I'd like to leave a review about your service:"
@@ -514,7 +514,7 @@
       "eyebrow": "About us",
       "title": "Built on our own",
       "accent": "plant, trucks & machines.",
-      "lead": "Old City Sand Washing LLC supplies sand, gravel and road base across Dubai, Jebel Ali and Sharjah — as part of a group operating since 2015."
+      "lead": "Old City Trading LLC supplies sand, gravel and road base across Dubai, Jebel Ali and Sharjah — as part of a group operating since 2015."
     },
     "stats": {
       "est": "Group established",
@@ -527,7 +527,7 @@
       "eyebrow": "Who we are",
       "title": "A Dubai supplier that",
       "accent": "owns the whole chain.",
-      "p1": "{name} runs a sand washing plant in Ras Al Khor Industrial Area 1, Dubai. Together with our group companies we operate crushers, a tipper fleet and heavy equipment — so material is produced, loaded and delivered by one team.",
+      "p1": "{name} supplies material from our group's own sand washing plant in Ras Al Khor Industrial Area 1, Dubai. Together with our group companies we operate crushers, a tipper fleet and heavy equipment — so material is produced, loaded and delivered by one team.",
       "p2": "Every day we receive more than 100 trucks of construction & demolition waste and supply between 1,800 and 2,700 m³ of material — roughly 40 to 60 three-axle trailers.",
       "license": "License {no}",
       "reg": "Register No. {no}",
@@ -860,7 +860,7 @@
       "sections": [
         {
           "h": "Who we are",
-          "p": "This website is operated by Old City Sand Washing L.L.C, Ras Al Khor Industrial Area 1, Dubai, United Arab Emirates. We are responsible for the personal data you send us through it."
+          "p": "This website is operated by Old City Trading L.L.C, Ras Al Khor Industrial Area 1, Dubai, United Arab Emirates. We are responsible for the personal data you send us through it."
         },
         {
           "h": "What we collect",
@@ -906,7 +906,7 @@
         },
         {
           "h": "Images and content",
-          "p": "Photographs, text and logos on this website belong to Old City Sand Washing L.L.C unless stated otherwise and may not be reused without our permission."
+          "p": "Photographs, text and logos on this website belong to Old City Trading L.L.C unless stated otherwise and may not be reused without our permission."
         },
         {
           "h": "External links",

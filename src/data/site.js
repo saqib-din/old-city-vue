@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────
-//  OLD CITY SAND WASHING L.L.C — site content
+//  OLD CITY TRADING L.L.C — site content
 //  Catalogue, services, fleet & group content.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'Old City Sand Washing L.L.C',
+  name: 'Old City Trading L.L.C',
   short: 'Old City',
   // Trade license shown on the site: OLD CITY TRADING L.L.C (see ./license.js)
   license: '1667048',
@@ -28,7 +28,7 @@ export const site = {
     'https://www.google.com/maps?q=Ras%20Al%20Khor%20Industrial%20Area%201%2C%20Dubai&output=embed'
 }
 
-export const waLink = (text = 'Hello Old City Sand Washing LLC - I want a quote') =>
+export const waLink = (text = 'Hello Old City Trading LLC - I want a quote') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const yards = [
@@ -344,9 +344,9 @@ export const hirePlans = [
 export const group = [
   { name: 'MKBH Building Materials Trading LLC', note: 'Materials & contracting', icon: 'bi-buildings' },
   { name: 'Blue Coast Marine Contracting LLC', note: 'Marine & beach works', icon: 'bi-water' },
-  { name: 'Old City Sand Washing LLC', note: 'Sand washing plant', icon: 'bi-droplet-half', self: true },
+  { name: 'Old City Sand Washing LLC', note: 'Sand washing plant', icon: 'bi-droplet-half' },
   { name: 'Old City C&D Waste Recycling LLC', note: 'Construction & demolition recycling', icon: 'bi-recycle' },
-  { name: 'Old City Trading L.L.C', note: 'Building & construction materials trading', icon: 'bi-shop' }
+  { name: 'Old City Trading L.L.C', note: 'Building & construction materials trading', icon: 'bi-shop', self: true }
 ]
 
 export const faqs = [
@@ -360,7 +360,7 @@ export const faqs = [
   { cat: 'Ordering & Delivery', q: 'Can you price a full BOQ or tender?', a: 'Yes. Send your BOQ or material schedule and we will return a full priced quotation.' },
   { cat: 'Services', q: 'Do your hired machines come with operators?', a: 'Yes — each machine comes with a certified operator, third-party inspection and CPM insurance. Bare hire is available on request.' },
   { cat: 'Company', q: 'Is Old City licensed?', a: 'Yes. Old City Trading L.L.C holds Dubai Commercial License No. 1667048 (Register No. 2952614) for building & construction materials trading, valid until 17/11/2027. The full license can be viewed and downloaded on our Trade License page.' },
-  { cat: 'Company', q: 'Which group is Old City part of?', a: 'Old City Sand Washing LLC is part of the same group as MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC, Old City C&D Waste Recycling LLC and Old City Trading L.L.C.' }
+  { cat: 'Company', q: 'Which group is Old City part of?', a: 'Old City Trading L.L.C is part of the same group as MKBH Building Materials Trading LLC, Blue Coast Marine Contracting LLC, Old City Sand Washing LLC and Old City C&D Waste Recycling LLC.' }
 ]
 
 export const findMaterial = (slug) => materials.find((m) => m.slug === slug)
