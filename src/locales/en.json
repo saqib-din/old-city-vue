@@ -98,7 +98,8 @@
     "hirePlan": "Hello Old City, I want {plan} equipment hire.",
     "contact": "Hello Old City Sand Washing LLC\nName: {name}\nMobile: {phone}\nEmail: {email}\n\n{message}",
     "priceSubject": "Price request - {name}",
-    "boqSubject": "BOQ pricing request"
+    "boqSubject": "BOQ pricing request",
+    "review": "Hello Old City, I'd like to leave a review about your service:"
   },
   "cta": {
     "title": "Working on a tender or a BOQ?",
@@ -131,7 +132,14 @@
       "loads": "3, 20 and 45 m³",
       "explore": "Explore materials",
       "p1": "Same-day pricing",
-      "p2": "Own plant & fleet"
+      "p2": "Own plant & fleet",
+      "panelTitle": "Get a delivered price today",
+      "panelText": "Tell us the material, load size and site location.",
+      "loadUnit": "m³ load",
+      "call": "Call the office",
+      "wa": "WhatsApp us",
+      "mail": "Email",
+      "panelBtn": "Request a quote"
     },
     "stats": {
       "perDay": "Supplied per day",
@@ -250,6 +258,112 @@
       "helpTitle": "Still not sure?",
       "helpText": "Send your drawing or BOQ — our team will tell you the right grade and quantity.",
       "helpWa": "WhatsApp us"
+    },
+    "team": {
+      "eyebrow": "Our teams",
+      "title": "The people behind",
+      "accent": "every load.",
+      "sub": "Four in-house teams run the plant, the fleet, the machines and your order from first call to final tip.",
+      "items": [
+        {
+          "t": "Plant & production",
+          "tag": "Washing plant",
+          "d": "Operators and supervisors who run the washing and screening plant and keep every grade ready for dispatch.",
+          "tags": [
+            "2,700 m³ / day",
+            "Washed & screened"
+          ]
+        },
+        {
+          "t": "Fleet & logistics",
+          "tag": "Dispatch",
+          "d": "Dispatchers and licensed drivers who plan every route around truck-ban hours and deliver on our own tippers.",
+          "tags": [
+            "3, 20 & 45 m³",
+            "Own tippers"
+          ]
+        },
+        {
+          "t": "Earthworks & equipment",
+          "tag": "Site operations",
+          "d": "Operators for excavators, wheel loaders and skid-steers on excavation, beach-profiling and temporary road works.",
+          "tags": [
+            "Excavation",
+            "Beach profiling"
+          ]
+        },
+        {
+          "t": "Sales & customer care",
+          "tag": "Your first contact",
+          "d": "Estimators who price your order the same day, confirm the delivery slot and follow each load until it is tipped.",
+          "tags": [
+            "Same-day quotes",
+            "Delivery scheduling"
+          ]
+        }
+      ],
+      "footText": "Need the plant, dispatch or sales team directly? Our office will connect you.",
+      "footBtn": "Contact the team"
+    },
+    "reviews": {
+      "eyebrow": "Client reviews",
+      "title": "What our clients",
+      "accent": "say.",
+      "sub": "Feedback from contractors, developers and site teams we supply across Dubai and Sharjah.",
+      "avg": "Average rating",
+      "count": "{n} reviews",
+      "prev": "Previous reviews",
+      "next": "Next reviews",
+      "goTo": "Go to review {n}",
+      "sample": "Sample",
+      "inviteTitle": "Worked with Old City?",
+      "inviteText": "Share your experience. Your review helps other contractors choose the right supplier.",
+      "inviteBtn": "Send a review",
+      "samples": [
+        {
+          "name": "Site manager",
+          "role": "Road contractor · Dubai South",
+          "project": "Road base",
+          "text": [
+            "Road base arrived on the slot we booked and the grading matched the spec sheet. The trucks were planned around the ban hours, so our crew never stood waiting.",
+            "We ordered again for the second phase."
+          ]
+        },
+        {
+          "name": "Project engineer",
+          "role": "Villa developer · Al Barsha",
+          "project": "Washed sand",
+          "text": [
+            "Clean washed sand with very low silt. The office answered on WhatsApp within minutes and gave a delivered price the same morning.",
+            "Pickup loads were ideal for our narrow access roads."
+          ]
+        },
+        {
+          "name": "Procurement lead",
+          "role": "Marine contractor · Jumeirah",
+          "project": "Beach profiling",
+          "text": [
+            "The equipment team handled the beach-profiling works with experienced operators and clear daily reports. Coordination with our site office was smooth from mobilisation to hand-over.",
+            "Professional team, easy to work with."
+          ]
+        },
+        {
+          "name": "Operations manager",
+          "role": "Landscaping company · Sharjah",
+          "project": "Red & play sand",
+          "text": [
+            "Consistent colour and quality across several loads of red sand and play sand. Delivery was on time each day, even with short notice."
+          ]
+        },
+        {
+          "name": "Quantity surveyor",
+          "role": "MEP contractor · Jebel Ali",
+          "project": "Aggregate",
+          "text": [
+            "Clear quotation, correct quantities and tidy delivery notes. Exactly what we need for our records and monthly reconciliation."
+          ]
+        }
+      ]
     }
   },
   "products": {
