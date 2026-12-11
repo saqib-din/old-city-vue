@@ -111,6 +111,21 @@ onBeforeUnmount(() => window.removeEventListener('resize', rvMeasure))
 
 // team: one panel open at a time
 const teamOpen = ref(0)
+// auto-play: the open panel's progress line fills, then the next panel opens.
+// Paused while the pointer/focus is on the row or the row is off-screen; off on phones and reduced motion.
+const teamRow = ref(null)
+const teamHold = ref(false)
+const teamSeen = ref(false)
+const teamAuto = ref(false)
+const nextTeam = () => { teamOpen.value = (teamOpen.value + 1) % team.value.length }
+onMounted(() => {
+  const mq = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
+  const sync = () => { teamAuto.value = mq.matches }
+  sync(); mq.addEventListener('change', sync)
+  if (teamRow.value && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { teamSeen.value = e.isIntersecting }, { threshold: 0.35 }).observe(teamRow.value)
+  }
+})
 
 const bans = computed(() => c.value.truckBans.map((b) => {
   const [s, e] = b.split('–').map((x) => x.trim().split(':').map(Number))
@@ -339,13 +354,15 @@ const bans = computed(() => c.value.truckBans.map((b) => {
         <SectionHead :eyebrow="$t('home.team.eyebrow')" :title="$t('home.team.title')" :accent="$t('home.team.accent')" :sub="$t('home.team.sub')" />
         <RouterLink to="/contact" class="btn btn-outline" v-reveal>{{ $t('home.team.footBtn') }} <i class="bi bi-arrow-right"></i></RouterLink>
       </div>
-      <div class="tx-row" v-reveal>
+      <div ref="teamRow" class="tx-row" :class="{ hold: teamHold || !teamSeen }" v-reveal @mouseenter="teamHold = true" @mouseleave="teamHold = false" @focusin="teamHold = true" @focusout="teamHold = false">
         <article
           v-for="(m, i) in team" :key="i" class="tx-panel" :class="{ on: teamOpen === i }" tabindex="0"
           :aria-expanded="teamOpen === i" @mouseenter="teamOpen = i" @focus="teamOpen = i" @click="teamOpen = i"
         >
           <img :src="m.img" :alt="m.t" width="720" height="900" loading="lazy" decoding="async" />
+          <span v-if="teamAuto && teamOpen === i" :key="'p' + teamOpen" class="tx-prog" aria-hidden="true" @animationend="nextTeam"></span>
           <span class="tx-num">0{{ i + 1 }}</span>
+          <span class="tx-big" aria-hidden="true">0{{ i + 1 }}</span>
           <span class="tx-side" aria-hidden="true"><i class="bi" :class="m.icon"></i><b>{{ m.t }}</b></span>
           <div class="tx-body">
             <span class="tx-ic"><i class="bi" :class="m.icon"></i></span>
