@@ -1591,3 +1591,5 @@ main { min-height: 100vh; min-height: 100svh; }
   .rx-card { padding: 24px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .rx-track { scroll-behavior: auto; } .rx-card:hover { transform: none; } }
+.rx-note { display: flex; align-items: flex-start; gap: 8px; margin: -8px 0 22px; font-size: 0.84rem; color: var(--muted); }
+.rx-note i { color: var(--gold-text); margin-top: 2px; }

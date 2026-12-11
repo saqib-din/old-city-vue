@@ -365,6 +365,7 @@ const bans = computed(() => c.value.truckBans.map((b) => {
     <div class="container rx-layout">
       <aside class="rx-side">
         <SectionHead :eyebrow="$t('home.reviews.eyebrow')" :title="$t('home.reviews.title')" :accent="$t('home.reviews.accent')" :sub="$t('home.reviews.sub')" />
+        <p v-if="rv.length && rvSample" class="rx-note"><i class="bi bi-info-circle"></i> {{ $t('home.reviews.sampleNote') }}</p>
         <div v-if="rv.length && !rvSample" class="rx-score" v-reveal>
           <div class="rx-score-top">
             <b>{{ rvAvg }}</b>
@@ -392,7 +393,6 @@ const bans = computed(() => c.value.truckBans.map((b) => {
           <div ref="track" class="rx-track" @scroll.passive="rvMeasure">
             <article v-for="(r, i) in rv" :key="i" class="rx-card">
               <i class="bi bi-quote rx-wm" aria-hidden="true"></i>
-              <span v-if="r.sample" class="rv-sample">{{ $t('home.reviews.sample') }}</span>
               <div class="rx-top">
                 <span class="stars" :aria-label="r.rating + '/5'"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > r.rating }"></i></span>
                 <span v-if="r.project" class="rx-tag">{{ r.project }}</span>
