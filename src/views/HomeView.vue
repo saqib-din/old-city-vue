@@ -66,16 +66,18 @@ const team = computed(() => tm('home.team.items').map((o, i) => ({
   t: rt(o.t), tag: rt(o.tag), d: rt(o.d), tags: o.tags.map((x) => rt(x)), ...TEAM_META[i % TEAM_META.length]
 })))
 
-// reviews: real ones from data/reviews.js; clearly marked samples only on the dev server
-const sampleReviews = computed(() => (import.meta.env.DEV ? tm('home.reviews.samples').map((o) => ({
+// reviews: real ones from data/reviews.js; until there are any, clearly labelled sample cards are shown
+// (no aggregate rating is shown for samples)
+const sampleReviews = computed(() => tm('home.reviews.samples').map((o) => ({
   name: rt(o.name), role: rt(o.role), project: rt(o.project), rating: 5, text: o.text.map((x) => rt(x)), sample: true
-})) : []))
+})))
 const rv = computed(() => {
   if (realReviews.length) {
     return realReviews.map((r) => ({ ...r, rating: r.rating || 5, text: (r.text[locale.value] || r.text.en || []) }))
   }
   return sampleReviews.value
 })
+const rvSample = computed(() => !realReviews.length)
 const rvAvg = computed(() => rv.value.length ? (rv.value.reduce((a, r) => a + r.rating, 0) / rv.value.length).toFixed(1) : '0')
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
 const track = ref(null)
@@ -363,7 +365,7 @@ const bans = computed(() => c.value.truckBans.map((b) => {
     <div class="container rx-layout">
       <aside class="rx-side">
         <SectionHead :eyebrow="$t('home.reviews.eyebrow')" :title="$t('home.reviews.title')" :accent="$t('home.reviews.accent')" :sub="$t('home.reviews.sub')" />
-        <div v-if="rv.length" class="rx-score" v-reveal>
+        <div v-if="rv.length && !rvSample" class="rx-score" v-reveal>
           <div class="rx-score-top">
             <b>{{ rvAvg }}</b>
             <div>
@@ -399,7 +401,7 @@ const bans = computed(() => c.value.truckBans.map((b) => {
               <div class="rx-who">
                 <span class="rx-av">{{ initials(r.name) }}</span>
                 <div><b>{{ r.name }}</b><small>{{ r.role }}</small></div>
-                <i class="bi bi-patch-check-fill rx-ok" aria-hidden="true"></i>
+                <i v-if="!r.sample" class="bi bi-patch-check-fill rx-ok" aria-hidden="true"></i>
               </div>
             </article>
           </div>

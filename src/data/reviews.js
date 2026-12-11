@@ -7,6 +7,6 @@
 //     rating: 5,                        // 1–5
 //     text: { en: ['Paragraph one', 'Paragraph two'], ar: ['…'] }   // ar is optional
 //   }
-// While this list is empty the live site shows an invitation card instead of reviews;
-// the development server (npm run dev) shows clearly marked sample cards so the design can be previewed.
+// While this list is empty the site shows sample cards (from the locale files), each labelled
+// "Sample", and no average rating. As soon as one real review is added here, only real reviews show.
 export const reviews = []
