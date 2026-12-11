@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useContent, useWa } from '../data/content'
 import SectionHead from '../components/SectionHead.vue'
@@ -78,14 +78,34 @@ const rv = computed(() => {
 })
 const rvAvg = computed(() => rv.value.length ? (rv.value.reduce((a, r) => a + r.rating, 0) / rv.value.length).toFixed(1) : '0')
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
-// marquee rows: the second row runs the other way and starts at a different card
-const rvRows = computed(() => {
-  const list = rv.value
-  if (!list.length) return []
-  const half = Math.ceil(list.length / 2)
-  return [list, [...list.slice(half), ...list.slice(0, half)].reverse()]
+const track = ref(null)
+const rvPage = ref(0)
+const rvPages = ref(1)
+function rvMeasure() {
+  const el = track.value
+  if (!el) return
+  const pages = Math.max(1, Math.round(el.scrollWidth / el.clientWidth))
+  rvPages.value = pages
+  const max = el.scrollWidth - el.clientWidth
+  rvPage.value = max <= 0 ? 0 : Math.round((Math.abs(el.scrollLeft) / max) * (pages - 1))
+}
+function rvGo(i) {
+  const el = track.value
+  if (!el) return
+  const dir = getComputedStyle(el).direction === 'rtl' ? -1 : 1
+  const max = el.scrollWidth - el.clientWidth
+  const n = Math.min(Math.max(i, 0), rvPages.value - 1)
+  el.scrollTo({ left: dir * (rvPages.value > 1 ? (max * n) / (rvPages.value - 1) : 0) })
+}
+function rvTextScroll(e) {
+  const el = e.target
+  el.classList.toggle('end', el.scrollTop + el.clientHeight >= el.scrollHeight - 4)
+}
+onMounted(() => {
+  rvMeasure()
+  window.addEventListener('resize', rvMeasure, { passive: true })
 })
-const rvPaused = ref(false)
+onBeforeUnmount(() => window.removeEventListener('resize', rvMeasure))
 
 // team: one panel open at a time
 const teamOpen = ref(0)
@@ -339,51 +359,59 @@ const bans = computed(() => c.value.truckBans.map((b) => {
   </section>
 
   <!-- REVIEWS -->
-  <section class="section rq-sec">
-    <div class="container">
-      <div class="rq-head">
-        <SectionHead center :eyebrow="$t('home.reviews.eyebrow')" :title="$t('home.reviews.title')" :accent="$t('home.reviews.accent')" :sub="$t('home.reviews.sub')" />
-        <div v-if="rv.length" class="rq-score" v-reveal>
-          <span class="rq-avs"><span v-for="(r, i) in rv.slice(0, 4)" :key="i">{{ initials(r.name) }}</span></span>
-          <b>{{ rvAvg }}</b>
-          <span class="rq-score-t">
-            <span class="stars"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > Math.round(+rvAvg) }"></i></span>
-            <small>{{ $t('home.reviews.avg') }} · {{ $t('home.reviews.count', { n: rv.length }) }}</small>
-          </span>
+  <section class="section rx-sec">
+    <div class="container rx-layout">
+      <aside class="rx-side">
+        <SectionHead :eyebrow="$t('home.reviews.eyebrow')" :title="$t('home.reviews.title')" :accent="$t('home.reviews.accent')" :sub="$t('home.reviews.sub')" />
+        <div v-if="rv.length" class="rx-score" v-reveal>
+          <div class="rx-score-top">
+            <b>{{ rvAvg }}</b>
+            <div>
+              <span class="stars"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > Math.round(+rvAvg) }"></i></span>
+              <small>{{ $t('home.reviews.avg') }}</small>
+            </div>
+          </div>
+          <div class="rx-score-foot">
+            <span class="rx-avs"><span v-for="(r, i) in rv.slice(0, 4)" :key="i">{{ initials(r.name) }}</span></span>
+            <small>{{ $t('home.reviews.count', { n: rv.length }) }}</small>
+          </div>
         </div>
-      </div>
-    </div>
+        <div class="rx-actions">
+          <div v-if="rv.length && rvPages > 1" class="rx-nav">
+            <button type="button" :aria-label="$t('home.reviews.prev')" :disabled="rvPage === 0" @click="rvGo(rvPage - 1)"><i class="bi bi-arrow-left"></i></button>
+            <button type="button" :aria-label="$t('home.reviews.next')" :disabled="rvPage >= rvPages - 1" @click="rvGo(rvPage + 1)"><i class="bi bi-arrow-right"></i></button>
+          </div>
+          <a v-if="rv.length" :href="wa('wa.review')" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="bi bi-chat-quote"></i> {{ $t('home.reviews.inviteBtn') }}</a>
+        </div>
+      </aside>
 
-    <div v-if="rv.length" class="rq-marquee" :class="{ paused: rvPaused }" @mouseenter="rvPaused = true" @mouseleave="rvPaused = false" @focusin="rvPaused = true" @focusout="rvPaused = false">
-      <div v-for="(row, ri) in rvRows" :key="ri" class="rq-row" :class="{ rev: ri === 1 }">
-        <div class="rq-track">
-          <template v-for="copy in 2" :key="copy">
-            <article v-for="(r, i) in row" :key="copy + '-' + i" class="rq-card" :aria-hidden="copy === 2 ? 'true' : undefined">
+      <div class="rx-main">
+        <template v-if="rv.length">
+          <div ref="track" class="rx-track" @scroll.passive="rvMeasure">
+            <article v-for="(r, i) in rv" :key="i" class="rx-card">
+              <i class="bi bi-quote rx-wm" aria-hidden="true"></i>
               <span v-if="r.sample" class="rv-sample">{{ $t('home.reviews.sample') }}</span>
-              <div class="rq-top">
+              <div class="rx-top">
                 <span class="stars" :aria-label="r.rating + '/5'"><i v-for="n in 5" :key="n" class="bi bi-star-fill" :class="{ off: n > r.rating }"></i></span>
-                <i class="bi bi-quote rq-mark" aria-hidden="true"></i>
+                <span v-if="r.project" class="rx-tag">{{ r.project }}</span>
               </div>
-              <p class="rq-text">{{ r.text.join(' ') }}</p>
-              <div class="rq-who">
-                <span class="rv-av">{{ initials(r.name) }}</span>
+              <div class="rx-text" tabindex="0" @scroll.passive="rvTextScroll"><p v-for="(p, j) in r.text" :key="j">{{ p }}</p></div>
+              <div class="rx-who">
+                <span class="rx-av">{{ initials(r.name) }}</span>
                 <div><b>{{ r.name }}</b><small>{{ r.role }}</small></div>
-                <span v-if="r.project" class="rv-tag">{{ r.project }}</span>
+                <i class="bi bi-patch-check-fill rx-ok" aria-hidden="true"></i>
               </div>
             </article>
-          </template>
+          </div>
+          <div v-if="rvPages > 1" class="rx-progress">
+            <button v-for="n in rvPages" :key="n" type="button" :class="{ on: rvPage === n - 1 }" :aria-label="$t('home.reviews.goTo', { n })" @click="rvGo(n - 1)"></button>
+          </div>
+        </template>
+        <div v-else class="rq-invite rx-invite" v-reveal>
+          <span class="rq-invite-ic"><i class="bi bi-chat-quote-fill"></i></span>
+          <div><b>{{ $t('home.reviews.inviteTitle') }}</b><p>{{ $t('home.reviews.inviteText') }}</p></div>
+          <a :href="wa('wa.review')" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="bi bi-whatsapp"></i> {{ $t('home.reviews.inviteBtn') }}</a>
         </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div v-if="!rv.length" class="rq-invite" v-reveal>
-        <span class="rq-invite-ic"><i class="bi bi-chat-quote-fill"></i></span>
-        <div><b>{{ $t('home.reviews.inviteTitle') }}</b><p>{{ $t('home.reviews.inviteText') }}</p></div>
-        <a :href="wa('wa.review')" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="bi bi-whatsapp"></i> {{ $t('home.reviews.inviteBtn') }}</a>
-      </div>
-      <div v-else class="rq-cta">
-        <a :href="wa('wa.review')" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="bi bi-chat-quote"></i> {{ $t('home.reviews.inviteBtn') }}</a>
       </div>
     </div>
   </section>
